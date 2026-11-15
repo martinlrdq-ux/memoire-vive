@@ -185,6 +185,10 @@ export function recordReview(item, g, { score, typed = true, ctx = 'c', annex = 
     batchResult(item.batch, item.id, score);
   }
 
+  // Un message fictif ne sert qu'à vérifier, le lendemain, que l'information a bien été enregistrée.
+  // Le réviser pendant des mois n'entraîne rien d'utile : il quitte le Coffre après ce rappel.
+  if (ONE_SHOT.has(item.src) && age >= 1 && ctx === 'c') delete S.items[item.id];
+
   if (ok && age >= 30 && !item.stone) {
     item.stone = today;
     S.city.stones.push({ id: item.id, d: districtOf(item.src), day: today });
@@ -301,6 +305,18 @@ export function levelRuns(tech, max = 3) {
     .map((b) => (b.done
       ? { day: b.day, pct: Math.round(b.score * 100), ok: b.score >= 0.8 && b.size >= lv.size, short: b.size < lv.size }
       : { day: b.day, due: Math.min(...b.items.filter((id) => S.items[id] && !(id in b.res)).map((id) => S.items[id].due)) }));
+}
+
+const ONE_SHOT = new Set(['oral']);
+
+// Une seule fois : retire du Coffre les messages déjà vérifiés au moins une fois le lendemain.
+export function retireOneShot() {
+  if (S.records.oneShotRetired) return;
+  S.records.oneShotRetired = true;
+  for (const i of Object.values(S.items)) {
+    if (ONE_SHOT.has(i.src) && S.log.some((l) => l.id === i.id && l.c === 'c' && l.age >= 1)) delete S.items[i.id];
+  }
+  save();
 }
 
 // Réparations faites une seule fois (novembre 2026) :

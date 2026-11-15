@@ -1,5 +1,5 @@
 // Généré par tools/build_sw.py : ne pas modifier à la main.
-const VERSION = '62bddcb130';
+const VERSION = '71fc96e882';
 const CACHE = `memoire-${VERSION}`;
 const ASSETS = [
   './',
@@ -17,6 +17,7 @@ const ASSETS = [
   'js/core/config.js',
   'js/core/engine.js',
   'js/core/faces-v1.js',
+  'js/core/faces-v2.js',
   'js/core/faces.js',
   'js/core/fsrs.js',
   'js/core/grades.js',

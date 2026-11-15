@@ -6,7 +6,6 @@ import { pick } from '../core/store.js';
 const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const hour = () => { const h = rint(8, 19); const m = pick([0, 0, 15, 30, 45]); return { say: m ? `${h} h ${m}` : `${h} h`, ans: m ? `${h}h${String(m).padStart(2, '0')}` : `${h}h|${h}h00|${h}` }; };
 const person = () => { const f = Math.random() < 0.5; return { f, first: pick(f ? NAMES_F : NAMES_M), last: pick(SURNAMES) }; };
-const phone = () => `0${pick([6, 7])} ${Array.from({ length: 4 }, () => String(rint(10, 99))).join(' ')}`;
 
 const TEMPLATES = [
   () => {
@@ -50,20 +49,22 @@ const TEMPLATES = [
     };
   },
   () => {
+    // Pas de numéro de téléphone à retenir : il s'affiche sur l'écran, et dix chiffres entendus une fois,
+    // c'est un test d'empan, pas une situation où la mémoire doit servir. Ce qui compte : qui, pourquoi, avant quand.
     const p = person();
     const h = hour();
-    const tel = phone();
     const service = pick(['du cabinet du docteur Morel', 'de l’agence immobilière', 'du garage Fontaine', 'de la médiathèque', 'du service client de votre banque', 'de l’école de musique']);
     const topic = pick(['votre dossier', 'le devis', 'votre inscription', 'la réservation', 'le rendez-vous de jeudi', 'votre colis']);
+    const ask = pick(['votre numéro de client', 'une pièce d’identité', 'votre dernier relevé', 'le bon de commande']);
     return {
       context: `Message de ${p.first}`,
-      text: `Bonjour, ici ${p.first}, ${service}. Pouvez-vous me rappeler au ${tel}, avant ${h.say} ? C'est au sujet de ${topic}. Merci, bonne journée.`,
+      text: `Bonjour, ici ${p.first}, ${service}. C'est au sujet de ${topic}. Pouvez-vous me rappeler avant ${h.say} ? Ayez ${ask} sous la main, s'il vous plaît. Merci, bonne journée.`,
       infos: [
-        { q: 'Quel numéro faut-il rappeler ?', a: tel.replace(/ /g, '') },
-        { q: 'Avant quelle heure ?', a: h.ans },
-        { q: 'Qui a appelé (prénom) ?', a: p.first },
         { q: 'À quel sujet ?', a: topic },
+        { q: 'Avant quelle heure faut-il rappeler ?', a: h.ans },
+        { q: 'Qui a appelé (prénom) ?', a: p.first },
         { q: "D'où appelait la personne ?", a: service.replace(/^du |^de la |^de l’|^de /, '') },
+        { q: 'Que faut-il avoir sous la main ?', a: ask.replace(/^votre |^une |^le /, '') + '|' + ask },
       ],
     };
   },

@@ -1,13 +1,19 @@
 // Visages fictifs générés à partir d'une graine. Chacun a des traits marquants (lunettes, barbe,
 // coiffure, chapeau, cravate…) sur lesquels accrocher un prénom, et des repères nets d'homme
 // ou de femme (mâchoire, coiffure, lèvres, cils) pour que le prénom aille avec le visage.
+// Version 3 (novembre 2026) : la morphologie change d'un visage à l'autre (forme de tête, yeux,
+// sourcils, nez, bouche, oreilles), plus de coiffures, et beaucoup moins de lunettes.
 import { rng, pick } from './store.js';
 import { faceSVGv1 } from './faces-v1.js';
+import { faceSVGv2 } from './faces-v2.js';
 
-export const FACE_V = 2;
+export const FACE_V = 3;
 
 const SKIN = ['#fbe1cb', '#f4caa6', '#e9b58d', '#d59c70', '#b97d55', '#91603f', '#6b432c'];
-const HAIR = { noirs: '#1e1a19', bruns: '#45291b', châtains: '#7d4d2c', blonds: '#e2bb69', roux: '#c5552b', gris: '#9d9d9d', blancs: '#eeede8' };
+const HAIR = { noirs: '#1e1a19', bruns: '#45291b', châtains: '#7d4d2c', blonds: '#e2bb69', platine: '#f0e2b6', roux: '#c5552b', auburn: '#7e2f1c',
+  gris: '#9d9d9d', blancs: '#eeede8', roses: '#e07aa6', bleus: '#4a74c4', violets: '#8656c2' };
+const LIGHT_HAIR = ['blonds', 'platine', 'gris', 'blancs'];
+const FANCY_HAIR = ['roses', 'bleus', 'violets'];
 const IRIS = ['#3b2a1f', '#5a3a22', '#4a6fa5', '#5c8a4a', '#6f7f8f'];
 const BG = ['#e8e4fb', '#fbe7e4', '#e1f4ea', '#fbf1dc', '#e3eef9', '#f4e3f4', '#e6f3f6'];
 // [couleur, nom au masculin, nom au féminin]
@@ -33,48 +39,71 @@ function wpick(weights, r) {
 
 const between = (r, a, b) => a + r() * (b - a);
 
+// Forme de la tête : [largeur, hauteur, mâchoire, menton], en fourchettes, pour une femme puis pour un homme.
+const SHAPES = {
+  ovale: [[26.5, 28.5, 34.5, 37, 0.6, 0.68, 0.3, 0.4], [28.5, 31, 36, 38.5, 0.8, 0.9, 0.5, 0.6]],
+  rond: [[30, 32, 32, 34, 0.74, 0.8, 0.45, 0.55], [31, 33.5, 33, 35, 0.86, 0.92, 0.6, 0.7]],
+  long: [[24.5, 26, 37.5, 39.5, 0.62, 0.7, 0.32, 0.4], [26, 27.5, 38.5, 40.5, 0.78, 0.86, 0.45, 0.55]],
+  carré: [[28, 30, 34, 36, 0.78, 0.84, 0.5, 0.58], [30, 32.5, 35, 37, 0.93, 0.98, 0.68, 0.76]],
+  cœur: [[28.5, 30, 35, 37, 0.52, 0.58, 0.2, 0.28], [29.5, 31, 36, 38, 0.68, 0.74, 0.32, 0.4]],
+};
+
 export function faceTraits(seed, female) {
   const r = rng(seed);
-  const age = wpick({ jeune: 4, adulte: 4, senior: 2 }, r);
+  const age = wpick({ jeune: 4, adulte: 4, senior: 2.5 }, r);
   const hairName = age === 'senior' && r() < 0.65 ? pick(['gris', 'blancs'], r)
-    : wpick({ noirs: 3, bruns: 4, châtains: 4, blonds: 3, roux: 1.2, gris: age === 'adulte' ? 0.6 : 0 }, r);
+    : wpick({ noirs: 3.5, bruns: 3, châtains: 3, blonds: 2.5, platine: 0.8, roux: 1.3, auburn: 1, gris: age === 'adulte' ? 0.6 : 0,
+      roses: age === 'jeune' ? 0.25 : 0, bleus: age === 'jeune' ? 0.2 : 0, violets: age === 'jeune' ? 0.2 : 0 }, r);
   const style = female
-    ? wpick({ longs: 4, frange: 2, ondulés: 2.5, carré: 2.5, chignon: 1.5, queue: 2, courts: 1 }, r)
-    : wpick({ court: 4, raie: 3, brosse: 2, bouclés: 1.5, banane: 1.5, dégarni: age === 'jeune' ? 0 : 2, chauve: age === 'jeune' ? 0.3 : 1.5 }, r);
+    ? wpick({ longs: 2.5, frange: 1.5, ondulés: 1.8, carré: 2, chignon: 1.2, queue: 1.4, courts: 1.3, afro: 1.2, tresses: 1, boucles: 1.3 }, r)
+    : wpick({ court: 2.5, raie: 2, brosse: 1.3, bouclés: 1.3, banane: 0.9, mèche: 1.1, rasé: 1.4, afro: 1, 'mi-longs': 0.8, bun: 0.6,
+      crête: age === 'jeune' ? 0.4 : 0, dégarni: age === 'jeune' ? 0 : 2, chauve: age === 'jeune' ? 0.3 : 1.5 }, r);
+  const shape = wpick(female ? { ovale: 3, rond: 2, long: 1.6, cœur: 2, carré: 1.2 } : { ovale: 3, rond: 2, long: 1.6, carré: 2.5, cœur: 0.9 }, r);
+  const [w0, w1, h0, h1, j0, j1, c0, c1] = SHAPES[shape][female ? 0 : 1];
+  const W = between(r, w0, w1);
   const cloth = pick(CLOTH, r);
+  const glassesRate = { jeune: 0.07, adulte: 0.13, senior: 0.33 }[age];
   const t = {
-    female, age, hairName, hair: HAIR[hairName], style, cloth,
+    seed, female, age, hairName, hair: HAIR[hairName], style, cloth, shape,
     skin: pick(SKIN, r),
     bg: pick(BG, r),
     iris: pick(IRIS, r),
-    eye: between(r, 0.92, 1.1),
-    gap: between(r, 12.5, 14),
-    W: female ? between(r, 26.5, 28.5) : between(r, 28.5, 31),
-    H: female ? between(r, 34.5, 37) : between(r, 36, 38.5),
-    jaw: female ? between(r, 0.6, 0.68) : between(r, 0.8, 0.9),
-    chin: female ? between(r, 0.3, 0.4) : between(r, 0.5, 0.6),
-    brow: female ? between(r, 1.6, 2.2) : between(r, 2.8, 3.8),
-    nose: pick(['fin', 'droit', 'fort'], r),
+    W, H: between(r, h0, h1), jaw: between(r, j0, j1), chin: between(r, c0, c1),
+    eye: between(r, 0.8, 1.24),
+    eyeShape: wpick({ amande: 3, ronds: 2, tombants: 1.5, étroits: 1.5, relevés: 1.2 }, r),
+    gap: Math.min(W * 0.5, between(r, 11.5, 15.5)),
+    ey: CY - 1 + between(r, -3, 2),
+    brow: female ? between(r, 1.3, 2.7) : between(r, 2.2, 4.8),
+    browShape: wpick({ arqués: 3, droits: 2.5, froncés: 1.2, hauts: 1.2 }, r),
+    nose: wpick({ fin: 2, droit: 2.5, fort: 1.3, large: 1.5, retroussé: 1.3, aquilin: 1 }, r),
     mouth: wpick({ sourire: 4, neutre: 3, rire: 1.5 }, r),
+    mw: between(r, 0.8, 1.25),
+    ear: between(r, 0.85, 1.4),
     lips: female ? wpick({ rose: 3, corail: 2, rouge: 1.5, prune: 1, naturel: 2.5 }, r) : null,
-    glasses: r() < 0.32 ? pick(female ? ['rondes', 'papillon', 'fines', 'carrées'] : ['rondes', 'carrées', 'fines', 'carrées'], r) : null,
+    glasses: r() < glassesRate ? wpick(female ? { fines: 3, rondes: 2, papillon: 1, carrées: 1 } : { fines: 3, rondes: 2, carrées: 1.5 }, r) : null,
     frame: pick(FRAMES, r),
-    beard: female ? null : wpick({ '': 4.5, barbe: 2, courte: 1.5, moustache: 1.2, bouc: 1 }, r) || null,
-    earrings: female && r() < 0.6 ? pick(['perles', 'créoles', 'pendantes'], r) : null,
-    hat: r() < 0.1 ? pick(female ? ['béret', 'chapeau', 'bonnet'] : ['casquette', 'bonnet', 'béret', 'chapeau'], r) : null,
+    beard: female ? null : wpick({ '': 4.5, barbe: 1.6, courte: 1.5, moustache: 1, bouc: 1, longue: age === 'jeune' ? 0.2 : 0.6, favoris: 0.6 }, r) || null,
+    earrings: female && r() < 0.55 ? pick(['perles', 'créoles', 'pendantes'], r) : null,
+    hat: r() < 0.08 ? pick(female ? ['béret', 'chapeau', 'bonnet'] : ['casquette', 'bonnet', 'béret', 'chapeau'], r) : null,
     hatColor: pick(CLOTH, r)[0],
     top: female ? wpick({ 'col V': 3, 'col rond': 3, 'col roulé': 1.5, chemisier: 2 }, r)
       : wpick({ chemise: 3, cravate: 2, 'nœud papillon': 0.8, pull: 2.5, 'col roulé': 1.2, 'tee-shirt': 2.5 }, r),
     tie: pick(CLOTH, r),
-    necklace: female && r() < 0.35 ? pick(['perles', 'pendentif'], r) : null,
-    freckles: r() < 0.15,
-    mole: r() < 0.15 ? pick([-1, 1], r) : 0,
+    necklace: female && r() < 0.3 ? pick(['perles', 'pendentif'], r) : null,
+    freckles: r() < 0.14,
+    mole: r() < 0.14 ? pick([-1, 1], r) : 0,
+    dimples: r() < 0.18,
+    cleft: !female && r() < 0.3,
   };
+  t.my = CY + t.H * (female ? 0.6 : 0.62);
+  t.ny = CY + t.H * 0.33;
   if (t.age === 'senior' && t.glasses && r() < 0.5) t.glasses = 'demi-lune';
   if (female && t.style === 'carré') t.earrings = null; // le carré cache les oreilles
   if (female && t.style === 'courts') { t.earrings = t.earrings || 'créoles'; if (t.lips === 'naturel') t.lips = 'rose'; }
   if (t.necklace && t.top === 'col roulé') t.necklace = null;
-  if (t.hat && t.style === 'chignon') t.style = 'longs';
+  if (t.hat && ['chignon', 'bun', 'afro', 'crête'].includes(t.style)) t.hat = null;
+  if (t.mouth === 'neutre') t.dimples = false;
+  if (t.cleft && t.beard && !['moustache', 'favoris'].includes(t.beard)) t.cleft = false;
   return t;
 }
 
@@ -83,14 +112,28 @@ export function faceHighlights(t) {
   const c = t.hairName;
   const out = [];
   if (t.glasses) out.push(`lunettes ${t.glasses}`);
-  if (t.beard) out.push({ barbe: 'barbe', courte: 'barbe de trois jours', moustache: 'moustache', bouc: 'bouc' }[t.beard]);
+  if (t.beard) out.push({ barbe: 'barbe', courte: 'barbe de trois jours', moustache: 'moustache', bouc: 'bouc', longue: 'longue barbe', favoris: 'favoris' }[t.beard]);
   if (t.hat) out.push(t.hat);
   out.push({
     longs: `longs cheveux ${c}`, frange: `frange, cheveux ${c}`, ondulés: `cheveux ${c} ondulés`, carré: `cheveux ${c} au carré`,
     chignon: `chignon, cheveux ${c}`, queue: `queue de cheval, cheveux ${c}`, courts: `cheveux ${c} très courts`,
+    afro: `coupe afro, cheveux ${c}`, tresses: `tresses, cheveux ${c}`, boucles: `longues boucles, cheveux ${c}`,
     court: `cheveux ${c} courts`, raie: `cheveux ${c}, raie sur le côté`, brosse: `cheveux ${c} en brosse`, bouclés: `cheveux ${c} bouclés`,
-    banane: `cheveux ${c} en banane`, dégarni: `front dégarni, cheveux ${c}`, chauve: 'crâne chauve',
+    banane: `cheveux ${c} en banane`, mèche: `frange, cheveux ${c}`, rasé: `crâne rasé de près`, 'mi-longs': `cheveux ${c} mi-longs`,
+    bun: `chignon sur le haut du crâne`, crête: `crête, cheveux ${c}`, dégarni: `front dégarni, cheveux ${c}`, chauve: 'crâne chauve',
   }[t.style]);
+  out.push({ rond: 'visage rond', long: 'visage allongé', carré: t.female ? 'visage carré' : 'mâchoire carrée', cœur: 'menton pointu', ovale: null }[t.shape]);
+  if (t.eye > 1.13) out.push('grands yeux');
+  else if (t.eye < 0.88) out.push('petits yeux');
+  if (t.eyeShape === 'tombants') out.push('yeux tombants');
+  if (t.eyeShape === 'étroits') out.push('yeux plissés');
+  if (t.eyeShape === 'relevés') out.push('yeux en amande relevés');
+  if (t.brow > (t.female ? 2.4 : 4.1)) out.push('sourcils épais');
+  if (t.browShape === 'froncés') out.push('sourcils froncés');
+  if (t.browShape === 'hauts') out.push('sourcils très arqués');
+  out.push({ fort: 'nez fort', large: 'nez large', retroussé: 'nez retroussé', aquilin: 'nez busqué' }[t.nose]);
+  if (t.ear > 1.25) out.push('oreilles décollées');
+  if (t.mw > 1.18) out.push('grande bouche');
   if (t.earrings) out.push({ perles: 'boucles d’oreilles en perle', créoles: 'créoles', pendantes: 'boucles d’oreilles pendantes' }[t.earrings]);
   if (t.lips === 'rouge' || t.lips === 'prune') out.push(`rouge à lèvres ${t.lips === 'rouge' ? 'vif' : 'prune'}`);
   if (t.necklace) out.push(t.necklace === 'perles' ? 'collier de perles' : 'pendentif');
@@ -98,10 +141,12 @@ export function faceHighlights(t) {
   if (t.top === 'nœud papillon') out.push(`nœud papillon ${t.tie[1]}`);
   if (t.top === 'col roulé') out.push(`col roulé ${t.cloth[1]}`);
   if (t.mouth === 'rire') out.push('grand sourire');
+  if (t.dimples) out.push('fossettes');
+  if (t.cleft) out.push('menton fendu');
   if (t.age === 'senior') out.push('rides');
   if (t.freckles) out.push('taches de rousseur');
   if (t.mole) out.push('grain de beauté');
-  return out;
+  return out.filter(Boolean);
 }
 
 // Les visages d'une même série doivent se distinguer au premier coup d'œil.
@@ -127,9 +172,34 @@ function hairBack(t) {
   const { W, H, hair } = t, top = CY - H, b = CY + H;
   const dark = shade(hair, -0.18);
   const p = [];
-  if (['longs', 'frange', 'ondulés'].includes(t.style)) {
-    const low = t.style === 'frange' ? b + 18 : b + 30;
-    const wide = t.style === 'ondulés' ? 15 : 10;
+  if (t.style === 'afro') {
+    const R = W + 13, RY = H + 9, cy = CY - 9;
+    p.push(`<ellipse cx="${CX}" cy="${cy}" rx="${R}" ry="${RY}" fill="${hair}"/>`);
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      p.push(`<circle cx="${CX + Math.cos(a) * R * 0.94}" cy="${cy + Math.sin(a) * RY * 0.94}" r="6.5" fill="${hair}"/>`);
+      p.push(`<circle cx="${CX + Math.cos(a + 0.2) * R * 0.72}" cy="${cy + Math.sin(a + 0.2) * RY * 0.72}" r="2.2" fill="${dark}" opacity=".45"/>`);
+    }
+  }
+  if (t.style === 'tresses') {
+    for (const s of [-1, 1]) {
+      const x = CX + s * (W + 3);
+      for (let y = CY - 2, k = 0; y < b + 30; y += 6.5, k++) p.push(`<ellipse cx="${x + (k % 2 ? s : -s) * 1.2}" cy="${y}" rx="5" ry="4.2" fill="${k % 2 ? hair : dark}"/>`);
+      p.push(`<rect x="${x - 3}" y="${b + 30}" width="6" height="3.5" rx="1.5" fill="${t.cloth[0]}"/>`);
+    }
+    p.push(`<ellipse cx="${CX}" cy="${CY - 6}" rx="${W + 4}" ry="${H + 3}" fill="${dark}"/>`);
+  }
+  if (t.style === 'boucles') {
+    p.push(`<ellipse cx="${CX}" cy="${CY - 4}" rx="${W + 8}" ry="${H + 5}" fill="${dark}"/>`);
+    for (const s of [-1, 1]) for (let k = 0; k < 7; k++) {
+      const y = CY - 6 + k * 8.5;
+      p.push(`<circle cx="${CX + s * (W + 6 + (k % 2) * 4)}" cy="${y}" r="7.5" fill="${k % 2 ? hair : dark}"/>`);
+    }
+  }
+  if (t.style === 'bun') p.push(`<circle cx="${CX}" cy="${top - 5}" r="8.5" fill="${hair}"/><path d="M${CX - 6} ${top - 2} Q${CX} ${top - 9} ${CX + 6} ${top - 2}" stroke="${dark}" stroke-width="1.4" fill="none"/>`);
+  if (['longs', 'frange', 'ondulés', 'mi-longs'].includes(t.style)) {
+    const low = t.style === 'mi-longs' ? b + 6 : t.style === 'frange' ? b + 18 : b + 30;
+    const wide = t.style === 'ondulés' ? 15 : t.style === 'mi-longs' ? 7 : 10;
     if (t.style === 'ondulés') {
       let d = `M${CX - W - 3} ${CY - 8}`;
       for (let i = 1; i <= 5; i++) d += ` Q${CX - W - wide - (i % 2 ? 6 : 0)} ${CY - 8 + (i - 0.5) * (low - CY + 8) / 5} ${CX - W - 4 - wide * (i / 5)} ${CY - 8 + i * (low - CY + 8) / 5}`;
@@ -165,6 +235,34 @@ function hairFront(t) {
       return `<path d="${cap(t, 5, `L${R + 1} ${CY + 4} L${CX + W - 2} ${CY + 2} L${CX + W - 3} ${CY - 13} Q${CX + W * 0.5} ${CY - 10} ${CX + W * 0.3} ${CY - 14} Q${CX} ${CY - 10} ${CX - W * 0.3} ${CY - 14} Q${CX - W * 0.5} ${CY - 10} ${CX - W + 3} ${CY - 13} L${CX - W + 2} ${CY + 2} L${L - 1} ${CY + 4}`)}" fill="${hair}"/>${shine}`;
     case 'carré': // raie sur le côté, mèche qui balaie le front
       return `<path d="${cap(t, 6, `L${R + 3} ${CY + 6} L${CX + W - 2} ${CY + 4} C${CX + W - 2} ${CY - 12} ${CX + W * 0.4} ${top + 3} ${CX - W * 0.3} ${top + 3} C${CX - W * 0.7} ${CY - 16} ${CX - W + 2} ${CY - 6} ${CX - W + 2} ${CY + 4} L${L - 3} ${CY + 6}`)}" fill="${hair}"/>${shine}`;
+    case 'mi-longs':
+    case 'tresses':
+      return hairFront({ ...t, style: 'longs' });
+    case 'boucles': {
+      const curls = [];
+      for (let i = 0; i <= 8; i++) {
+        const a = Math.PI * (1.08 + i * 0.105);
+        curls.push(`<circle cx="${CX + Math.cos(a) * (W - 1)}" cy="${CY - 8 + Math.sin(a) * (H - 1)}" r="6" fill="${hair}"/>`);
+      }
+      return `<path d="${cap(t, 6, `L${R + 2} ${CY + 6} L${CX + W - 2} ${CY + 3} C${CX + W - 4} ${CY - 14} ${CX + W * 0.5} ${top + 4} ${CX} ${top + 6} C${CX - W * 0.5} ${top + 4} ${CX - W + 4} ${CY - 14} ${CX - W + 2} ${CY + 3} L${L - 2} ${CY + 6}`)}" fill="${hair}"/>${curls.join('')}`;
+    }
+    case 'afro': {
+      const dots = [];
+      for (let i = 0; i <= 9; i++) {
+        const a = Math.PI * (1.16 + i * 0.075);
+        dots.push(`<circle cx="${CX + Math.cos(a) * (W - 4)}" cy="${CY - 12 + Math.sin(a) * (H - 3)}" r="4.2" fill="${hair}"/>`);
+      }
+      return `<path d="${cap(t, 4, `L${CX + W - 2} ${CY + 2} L${CX + W - 3} ${CY - 12} Q${CX} ${top + 5} ${CX - W + 3} ${CY - 12} L${CX - W + 2} ${CY + 2}`, CY + 2)}" fill="${hair}"/>${dots.join('')}`;
+    }
+    case 'mèche':
+      return `<path d="${cap(t, 6, `L${CX + W - 3} ${CY + 2} L${CX + W - 3} ${CY - 12} Q${CX + W * 0.5} ${CY - 15} ${CX + W * 0.2} ${CY - 13} Q${CX - W * 0.2} ${CY - 18} ${CX - W * 0.6} ${CY - 14} Q${CX - W + 4} ${CY - 13} ${CX - W + 3} ${CY - 10} L${CX - W + 3} ${CY + 2}`, CY + 2)}" fill="${hair}"/>${shine}`;
+    case 'rasé':
+      return `<path d="${cap(t, 1, `L${CX + W - 2} ${CY + 2} L${CX + W - 2} ${CY - 9} Q${CX + W - 4} ${top + 6} ${CX} ${top + 5} Q${CX - W + 4} ${top + 6} ${CX - W + 2} ${CY - 9} L${CX - W + 2} ${CY + 2}`, CY + 2)}" fill="${hair}" opacity=".5"/>`;
+    case 'crête': {
+      const spikes = [-0.3, -0.1, 0.1, 0.3].map((k, i) => `${CX + W * k} ${top - 14 - (i % 2) * 4}`).join(' L');
+      return `<path d="${cap(t, 1, `L${CX + W - 2} ${CY + 2} L${CX + W - 2} ${CY - 9} Q${CX} ${top + 5} ${CX - W + 2} ${CY - 9} L${CX - W + 2} ${CY + 2}`, CY + 2)}" fill="${hair}" opacity=".35"/><path d="M${CX - W * 0.4} ${top + 8} L${CX - W * 0.42} ${top - 6} L${spikes} L${CX + W * 0.42} ${top - 6} L${CX + W * 0.4} ${top + 8} Q${CX} ${top + 4} ${CX - W * 0.4} ${top + 8} Z" fill="${hair}"/>`;
+    }
+    case 'bun':
     case 'chignon':
     case 'queue': // cheveux tirés en arrière
       return `<path d="${cap(t, 2, `L${CX + W - 1} ${CY - 6} C${CX + W - 3} ${top + 8} ${CX + W * 0.5} ${top + 5} ${CX} ${top + 6} C${CX - W * 0.5} ${top + 5} ${CX - W + 3} ${top + 8} ${CX - W + 1} ${CY - 6}`, CY - 2)}" fill="${hair}"/><path d="M${CX - 4} ${top - 2} Q${CX - W * 0.6} ${top + 2} ${CX - W + 2} ${CY - 10}" stroke="${dark}" stroke-width="1.2" fill="none" opacity=".7"/><path d="M${CX + 4} ${top - 2} Q${CX + W * 0.6} ${top + 2} ${CX + W - 2} ${CY - 10}" stroke="${dark}" stroke-width="1.2" fill="none" opacity=".7"/>`;
@@ -194,35 +292,58 @@ function hairFront(t) {
   }
 }
 
+// Contour de l'œil selon sa forme : [demi-hauteur du haut, du bas, décalage du coin extérieur].
+const EYE = { amande: [4.8, 4, 0], ronds: [6.4, 5.6, 0], tombants: [4.6, 3.6, 2.4], étroits: [3.1, 2.4, 0], relevés: [4.4, 3.4, -2.4] };
+
 function eyes(t) {
-  const ey = CY - 1, e = t.eye, p = [];
+  const ey = t.ey, e = t.eye, p = [];
   const lid = '#3a2a22';
-  const browColor = ['blonds', 'gris', 'blancs'].includes(t.hairName) ? shade(t.hair, -0.35) : t.hair;
+  const browColor = LIGHT_HAIR.includes(t.hairName) ? shade(t.hair, -0.35) : FANCY_HAIR.includes(t.hairName) ? '#4a3426' : t.hair;
+  const [up, down, tilt] = EYE[t.eyeShape];
   for (const s of [-1, 1]) {
     const x = CX + s * t.gap;
-    p.push(`<path d="M${x - 6 * e} ${ey} Q${x} ${ey - 4.8 * e} ${x + 6 * e} ${ey} Q${x} ${ey + 4 * e} ${x - 6 * e} ${ey} Z" fill="#fff"/>`);
-    p.push(`<circle cx="${x}" cy="${ey - 0.2}" r="${2.9 * e}" fill="${t.iris}"/><circle cx="${x}" cy="${ey - 0.2}" r="${1.4 * e}" fill="#111"/><circle cx="${x + 0.9}" cy="${ey - 1.2}" r=".8" fill="#fff"/>`);
-    p.push(`<path d="M${x - 6.4 * e} ${ey + 0.3} Q${x} ${ey - 5.4 * e} ${x + 6.4 * e} ${ey + 0.3}" stroke="${lid}" stroke-width="${t.female ? 1.9 : 1.1}" fill="none" stroke-linecap="round"/>`);
+    // Coin intérieur et coin extérieur : l'extérieur descend (yeux tombants) ou remonte (yeux relevés).
+    const xi = x - s * 6 * e, xo = x + s * 6 * e, yo = ey + tilt;
+    const [xa, ya, xb, yb] = s < 0 ? [xo, yo, xi, ey] : [xi, ey, xo, yo];
+    const outline = `M${xa} ${ya} Q${x} ${ey - up * e} ${xb} ${yb} Q${x} ${ey + down * e} ${xa} ${ya} Z`;
+    const id = `e${t.seed}${s < 0 ? 'l' : 'r'}`;
+    const ir = Math.min(2.9 * e, (up + down) * e * 0.42 + 0.6);
+    p.push(`<clipPath id="${id}"><path d="${outline}"/></clipPath><path d="${outline}" fill="#fff"/>`);
+    p.push(`<g clip-path="url(#${id})"><circle cx="${x}" cy="${ey - 0.2}" r="${ir}" fill="${t.iris}"/><circle cx="${x}" cy="${ey - 0.2}" r="${ir * 0.48}" fill="#111"/><circle cx="${x + 0.9}" cy="${ey - 1.2}" r=".8" fill="#fff"/></g>`);
+    p.push(`<path d="M${xa - 0.4} ${ya + 0.3} Q${x} ${ey - (up + 0.8) * e} ${xb + 0.4} ${yb + 0.3}" stroke="${lid}" stroke-width="${t.female ? 1.9 : 1.1}" fill="none" stroke-linecap="round"/>`);
+    if (t.eyeShape === 'tombants' || t.age === 'senior') p.push(`<path d="M${x - 5 * e} ${ey - (up + 1.8) * e} Q${x} ${ey - (up + 3) * e} ${x + 5 * e} ${ey - (up + 1.8) * e}" stroke="${shade(t.skin, -0.18)}" stroke-width="1" fill="none" stroke-linecap="round"/>`);
     if (t.female) {
-      p.push(`<path d="M${x + s * 4.2 * e} ${ey - 3.2 * e} L${x + s * 5.6 * e} ${ey - 5.6 * e} M${x + s * 5.8 * e} ${ey - 1.5 * e} L${x + s * 7.8 * e} ${ey - 3.4 * e} M${x + s * 2 * e} ${ey - 4.2 * e} L${x + s * 2.6 * e} ${ey - 6.4 * e}" stroke="${lid}" stroke-width="1.1" stroke-linecap="round"/>`);
+      p.push(`<path d="M${x + s * 4.2 * e} ${ey - 3.2 * e + tilt * 0.7} L${x + s * 5.6 * e} ${ey - 5.6 * e + tilt * 0.7} M${x + s * 5.8 * e} ${ey - 1.5 * e + tilt} L${x + s * 7.8 * e} ${ey - 3.4 * e + tilt} M${x + s * 2 * e} ${ey - 4.2 * e} L${x + s * 2.6 * e} ${ey - 6.4 * e}" stroke="${lid}" stroke-width="1.1" stroke-linecap="round"/>`);
     }
     if (t.age === 'senior') p.push(`<path d="M${x + s * 7.5} ${ey - 1} l${s * 3} -1.5 M${x + s * 7.5} ${ey + 1.5} l${s * 3} 1 M${x - 4} ${ey + 4.5} Q${x} ${ey + 6.5} ${x + 4} ${ey + 4.5}" stroke="${shade(t.skin, -0.22)}" stroke-width=".9" fill="none" stroke-linecap="round"/>`);
-    const by = ey - 8.5 * e - (t.female ? 1.2 : 0);
-    if (t.female) p.push(`<path d="M${x - s * 6.5} ${by + 2.2} Q${x + s * 1} ${by - 3.2} ${x + s * 7.5} ${by + 0.8}" stroke="${browColor}" stroke-width="${t.brow}" fill="none" stroke-linecap="round"/>`);
-    else p.push(`<path d="M${x - s * 7} ${by + 1.2} Q${x} ${by - 1.8} ${x + s * 7.5} ${by + 1.4}" stroke="${browColor}" stroke-width="${t.brow}" fill="none" stroke-linecap="round"/>`);
+    // Sourcils : point intérieur, sommet, point extérieur.
+    const by = ey - Math.max(7.5, (up + 4) * e) - (t.female ? 1.2 : 0);
+    const [inY, peak, outY] = {
+      arqués: t.female ? [2.2, -3.2, 0.8] : [1.2, -1.8, 1.4],
+      droits: [0.6, 0, 0.6],
+      froncés: [3.2, -0.6, -1.4],
+      hauts: t.female ? [1.4, -6, 1] : [0.6, -4.5, 1.6],
+    }[t.browShape];
+    p.push(`<path d="M${x - s * 7} ${by + inY} Q${x + s * 0.5} ${by + peak} ${x + s * 7.5} ${by + outY}" stroke="${browColor}" stroke-width="${t.brow}" fill="none" stroke-linecap="round"/>`);
   }
   return p.join('');
 }
 
 function nose(t) {
-  const ny = CY + 12, ink = shade(t.skin, -0.28);
-  if (t.nose === 'fin') return `<path d="M${CX - 0.5} ${CY + 3} Q${CX - 3.5} ${ny - 1} ${CX - 2.8} ${ny} Q${CX} ${ny + 2} ${CX + 2.8} ${ny}" stroke="${ink}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
-  if (t.nose === 'droit') return `<path d="M${CX + 1.5} ${CY + 2} L${CX + 2.8} ${ny - 2.5}" stroke="${ink}" stroke-width="1.3" stroke-linecap="round" opacity=".7"/><path d="M${CX - 4.5} ${ny} Q${CX - 2} ${ny + 2.6} ${CX} ${ny + 1.4} Q${CX + 2} ${ny + 2.6} ${CX + 4.5} ${ny}" stroke="${ink}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
-  return `<path d="M${CX + 2} ${CY + 1} Q${CX + 4} ${ny - 6} ${CX + 4.5} ${ny - 2}" stroke="${ink}" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".7"/><path d="M${CX - 6} ${ny - 1} Q${CX - 6.5} ${ny + 3} ${CX - 2.5} ${ny + 2.5} Q${CX} ${ny + 4} ${CX + 2.5} ${ny + 2.5} Q${CX + 6.5} ${ny + 3} ${CX + 6} ${ny - 1}" stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  const ny = t.ny, top = CY + 2, ink = shade(t.skin, -0.28);
+  const tip = (w, lift = 0) => `<path d="M${CX - w} ${ny - lift} Q${CX - w * 0.45} ${ny + 2.6} ${CX} ${ny + 1.4} Q${CX + w * 0.45} ${ny + 2.6} ${CX + w} ${ny - lift}" stroke="${ink}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+  switch (t.nose) {
+    case 'fin': return `<path d="M${CX - 0.5} ${top + 1} Q${CX - 3.5} ${ny - 1} ${CX - 2.8} ${ny} Q${CX} ${ny + 2} ${CX + 2.8} ${ny}" stroke="${ink}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+    case 'droit': return `<path d="M${CX + 1.5} ${top} L${CX + 2.8} ${ny - 2.5}" stroke="${ink}" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>${tip(4.5)}`;
+    case 'large': return `<path d="M${CX - 2} ${top + 2} L${CX - 3} ${ny - 3} M${CX + 2} ${top + 2} L${CX + 3} ${ny - 3}" stroke="${ink}" stroke-width="1.1" stroke-linecap="round" opacity=".55"/><path d="M${CX - 8} ${ny - 2} Q${CX - 9.5} ${ny + 3.5} ${CX - 4} ${ny + 2.8} Q${CX} ${ny + 4.8} ${CX + 4} ${ny + 2.8} Q${CX + 9.5} ${ny + 3.5} ${CX + 8} ${ny - 2}" stroke="${ink}" stroke-width="1.7" fill="none" stroke-linecap="round"/>`;
+    case 'retroussé': return `<path d="M${CX + 1} ${top + 4} Q${CX + 3.5} ${ny - 4} ${CX + 3} ${ny - 2.5}" stroke="${ink}" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".6"/>${tip(3.6, 1.6)}<ellipse cx="${CX - 1.8}" cy="${ny - 0.2}" rx="1" ry=".7" fill="${ink}" opacity=".6"/><ellipse cx="${CX + 1.8}" cy="${ny - 0.2}" rx="1" ry=".7" fill="${ink}" opacity=".6"/>`;
+    case 'aquilin': return `<path d="M${CX + 1} ${top - 1} Q${CX + 7} ${top + 4} ${CX + 5.5} ${ny} Q${CX + 4.5} ${ny + 3.5} ${CX + 1} ${ny + 2.6}" stroke="${ink}" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M${CX - 4.5} ${ny} Q${CX - 3} ${ny + 2.4} ${CX - 0.5} ${ny + 2}" stroke="${ink}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+    default: return `<path d="M${CX + 2} ${top - 1} Q${CX + 4} ${ny - 6} ${CX + 4.5} ${ny - 2}" stroke="${ink}" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".7"/><path d="M${CX - 6} ${ny - 1} Q${CX - 6.5} ${ny + 3} ${CX - 2.5} ${ny + 2.5} Q${CX} ${ny + 4} ${CX + 2.5} ${ny + 2.5} Q${CX + 6.5} ${ny + 3} ${CX + 6} ${ny - 1}" stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  }
 }
 
 function mouth(t) {
-  const my = CY + (t.female ? 22 : 23), mw = t.female ? 8.5 : 9.5;
+  const my = t.my, mw = (t.female ? 8.5 : 9.5) * t.mw;
   if (t.female) {
     const c = LIPS[t.lips], lo = shade(c, 0.12);
     const up = t.mouth === 'neutre' ? 0 : 1.6;
@@ -238,10 +359,12 @@ function mouth(t) {
 
 function facialHair(t) {
   if (!t.beard) return '';
-  const { W, H, hair } = t, b = CY + H, jw = W * t.jaw, my = CY + 23;
+  const { W, H, hair } = t, b = CY + H, jw = W * t.jaw, my = t.my;
   const moustache = `<path d="M${CX - 11} ${my - 0.5} Q${CX - 6} ${my - 6.5} ${CX} ${my - 4.8} Q${CX + 6} ${my - 6.5} ${CX + 11} ${my - 0.5} Q${CX + 6} ${my - 3} ${CX} ${my - 2.4} Q${CX - 6} ${my - 3} ${CX - 11} ${my - 0.5} Z" fill="${hair}"/>`;
   const full = `M${CX - W} ${CY + 2} C${CX - W} ${CY + H * 0.45} ${CX - jw - 3} ${CY + H * 0.65} ${CX - jw} ${CY + H * 0.8} Q${CX - W * t.chin} ${b + 5} ${CX} ${b + 5} Q${CX + W * t.chin} ${b + 5} ${CX + jw} ${CY + H * 0.8} C${CX + jw + 3} ${CY + H * 0.65} ${CX + W} ${CY + H * 0.45} ${CX + W} ${CY + 2} L${CX + W - 4} ${CY + 4} Q${CX + W * 0.55} ${CY + 15} ${CX + 12} ${my - 3} Q${CX} ${my - 7} ${CX - 12} ${my - 3} Q${CX - W * 0.55} ${CY + 15} ${CX - W + 4} ${CY + 4} Z`;
   if (t.beard === 'barbe') return `<path d="${full}" fill="${hair}"/>${moustache}`;
+  if (t.beard === 'longue') return `<path d="${full}" fill="${hair}"/><path d="M${CX - jw} ${CY + H * 0.78} Q${CX - W * 0.3} ${b + 18} ${CX} ${b + 22} Q${CX + W * 0.3} ${b + 18} ${CX + jw} ${CY + H * 0.78} Z" fill="${hair}"/><path d="M${CX - 4} ${b + 2} Q${CX - 2} ${b + 12} ${CX} ${b + 18} M${CX + 5} ${b} Q${CX + 4} ${b + 10} ${CX + 2} ${b + 16}" stroke="${shade(hair, -0.2)}" stroke-width="1" fill="none"/>${moustache}`;
+  if (t.beard === 'favoris') return [-1, 1].map((s) => `<path d="M${CX + s * (W - 0.5)} ${CY - 4} L${CX + s * (W - 0.5)} ${CY + H * 0.45} Q${CX + s * (W - 5)} ${CY + H * 0.5} ${CX + s * (W - 7)} ${CY + H * 0.42} L${CX + s * (W - 5)} ${CY - 4} Z" fill="${hair}"/>`).join('');
   if (t.beard === 'courte') return `<path d="${full}" fill="${hair}" opacity=".3"/>`;
   if (t.beard === 'moustache') return moustache;
   return `${moustache}<path d="M${CX - 6} ${my + 5} Q${CX} ${my + 3.5} ${CX + 6} ${my + 5} L${CX + 5} ${b + 2} Q${CX} ${b + 5} ${CX - 5} ${b + 2} Z" fill="${hair}"/>`;
@@ -256,7 +379,11 @@ function skinMarks(t) {
     p.push(`<path d="M${CX - 8} ${CY + 14} Q${CX - 12.5} ${CY + 21} ${CX - 11} ${CY + 27} M${CX + 8} ${CY + 14} Q${CX + 12.5} ${CY + 21} ${CX + 11} ${CY + 27}" stroke="${line}" stroke-width="1" fill="none" stroke-linecap="round"/>`);
   }
   if (t.freckles) for (const [x, y] of [[-17, 8], [-13, 11], [-20, 12], [-9, 9], [17, 8], [13, 11], [20, 12], [9, 9], [-2, 7], [2, 7]]) p.push(`<circle cx="${CX + x}" cy="${CY + y}" r="1.1" fill="#a0603a" opacity=".65"/>`);
-  if (t.mole) p.push(`<circle cx="${CX + t.mole * 14}" cy="${CY + 20}" r="1.8" fill="#4a2e1f"/>`);
+  if (t.mole) p.push(`<circle cx="${CX + t.mole * 14}" cy="${t.my - 3}" r="1.8" fill="#4a2e1f"/>`);
+  const mw = (t.female ? 8.5 : 9.5) * t.mw;
+  if (t.dimples) for (const s of [-1, 1]) p.push(`<path d="M${CX + s * (mw + 3.5)} ${t.my - 3} Q${CX + s * (mw + 5)} ${t.my} ${CX + s * (mw + 3.5)} ${t.my + 3}" stroke="${shade(t.skin, -0.2)}" stroke-width="1.2" fill="none" stroke-linecap="round"/>`);
+  if (t.cleft) p.push(`<path d="M${CX} ${CY + H - 6} L${CX} ${CY + H - 1.5}" stroke="${shade(t.skin, -0.2)}" stroke-width="1.3" stroke-linecap="round"/>`);
+  if (t.shape === 'rond' && !t.beard) for (const s of [-1, 1]) p.push(`<ellipse cx="${CX + s * W * 0.58}" cy="${t.my - 6}" rx="6" ry="4" fill="#ffffff" opacity=".12"/>`);
   return p.join('');
 }
 
@@ -299,8 +426,8 @@ function clothes(t) {
 }
 
 function ears(t) {
-  const x = t.W - 0.5, ey = CY + 3, p = [];
-  for (const s of [-1, 1]) p.push(`<ellipse cx="${CX + s * x}" cy="${ey}" rx="5" ry="8" fill="${t.skin}"/><path d="M${CX + s * (x + 1)} ${ey - 4} Q${CX + s * (x + 3)} ${ey} ${CX + s * (x + 1)} ${ey + 4}" stroke="${shade(t.skin, -0.2)}" stroke-width="1.2" fill="none"/>`);
+  const k = t.ear, x = t.W - 0.5 + (k - 1) * 4, ey = CY + 3, p = [];
+  for (const s of [-1, 1]) p.push(`<ellipse cx="${CX + s * x}" cy="${ey}" rx="${5 * k}" ry="${8 * k}" fill="${t.skin}" transform="rotate(${s * (k - 1) * 30} ${CX + s * x} ${ey})"/><path d="M${CX + s * (x + 1)} ${ey - 4 * k} Q${CX + s * (x + 3 * k)} ${ey} ${CX + s * (x + 1)} ${ey + 4 * k}" stroke="${shade(t.skin, -0.2)}" stroke-width="1.2" fill="none" stroke-linecap="round"/>`);
   return p.join('');
 }
 
@@ -318,7 +445,7 @@ function earrings(t) {
 
 function glasses(t) {
   if (!t.glasses) return '';
-  const ey = CY - 1, g = t.gap, f = t.frame, x1 = CX - g, x2 = CX + g, W = t.W;
+  const ey = t.ey, g = t.gap, f = t.frame, x1 = CX - g, x2 = CX + g, W = t.W;
   const lens = 'fill="#fff" fill-opacity=".14"';
   const arms = (y, w) => `<path d="M${x1 - 9} ${y} L${CX - W + 1} ${y - 1.5} M${x2 + 9} ${y} L${CX + W - 1} ${y - 1.5}" stroke="${f}" stroke-width="${w}"/>`;
   switch (t.glasses) {
@@ -348,6 +475,7 @@ function hat(t) {
 
 export function faceSVG(seed, female, size = 160, v = FACE_V) {
   if (v < 2) return faceSVGv1(seed, female, size);
+  if (v < 3) return faceSVGv2(seed, female, size);
   const t = faceTraits(seed, female);
   const svg = [
     `<rect width="120" height="140" rx="18" fill="${t.bg}"/>`,

@@ -5,14 +5,14 @@ import {
   TECHS, CHAPTERS, MAINTENANCE, DISTRICTS, BADGES, rank, queue, forecast, levelInfo, sessionToday, techniqueOfDay,
   streakCount, jokersLeft, pointsToday, createItem, deleteItem, chapterProgress, techUnlocked, STAR_COLORS, tapStar,
   retention7, retentionByWeek, difficultyInsight, bilanStatus, checkinDue, updateStreak, checkChapter, checkBadges, districtOf, eveningDue,
-  levelRuns, repairLevels,
+  levelRuns, repairLevels, retireOneShot,
 } from './core/engine.js';
 import { CATALOG, ANNEXES } from './games/catalog.js';
 import {
   onRefresh, runSession, runCoffreOnly, playGame, runBilanStandalone, runDelayedRecall, runFreeReview, runWeekend,
   weekendAvailable, startTechnique, sessionSteps, techLabel, runPalaceBuilder, runPalaceStore, runPalaceView, runSavoir,
 } from './session.js';
-import { savoirStatus, STATUS_TEXT, themeStats, themeChips, themeOn, removeTheme, cultureItems } from './games/savoir.js';
+import { savoirStatus, STATUS_TEXT, themeStats, themeChips, themeOn, removeTheme, cultureItems, retireBasicFacts } from './games/savoir.js';
 import { imagesTag } from './games/images.js';
 import { THEMES, THEME_BY_ID, LISTS } from './data/culture.js';
 import { delayedReady } from './games/bilan.js';
@@ -1131,6 +1131,8 @@ async function syncFromCloud() {
 function start() {
   updateStreak();
   repairLevels();
+  retireOneShot();
+  retireBasicFacts();
   checkChapter();
   checkBadges();
   render();

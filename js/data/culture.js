@@ -11,7 +11,7 @@ export const THEMES = [
   { id: 'fr-contemp', group: 'Histoire', icon: '🗳️', name: 'France : XIXe et XXe siècles', desc: 'Les Républiques, l’école, la laïcité, les grandes lois.' },
   { id: 'guerres', group: 'Histoire', icon: '🎖️', name: 'Les deux guerres mondiales', desc: '1914-1918 et 1939-1945.' },
   { id: 'monde', group: 'Histoire', icon: '🌍', name: 'Histoire du monde', desc: 'Empires, grandes découvertes, révolutions.' },
-  { id: 'cap-europe', group: 'Géographie', icon: '🏰', name: 'Capitales d’Europe', desc: 'Trente pays, des plus grands aux plus discrets.' },
+  { id: 'cap-europe', group: 'Géographie', icon: '🏰', name: 'Capitales d’Europe', desc: 'Trente pays, des Balkans à la Baltique, au-delà des évidences.' },
   { id: 'cap-monde', group: 'Géographie', icon: '🗺️', name: 'Capitales du monde', desc: 'Les grands pays des autres continents.' },
   { id: 'fr-geo', group: 'Géographie', icon: '📍', name: 'La France : régions et grandes villes', desc: 'Les 13 régions, leurs chefs-lieux, l’outre-mer.' },
   { id: 'relief', group: 'Géographie', icon: '⛰️', name: 'Fleuves, montagnes, océans et déserts', desc: 'En France et dans le monde.' },
@@ -52,6 +52,8 @@ const BY_THEME = {
     D('r-1945', 'La fin de la Seconde Guerre mondiale', 1945, 'Capitulation allemande le 8 mai, japonaise le 2 septembre.'),
     D('r-1958', 'La naissance de la Ve République', 1958, 'Fondée par le général de Gaulle, c’est la République d’aujourd’hui.'),
     D('r-1989', 'La chute du mur de Berlin', 1989, 'Le 9 novembre. Deux ans plus tard, l’URSS disparaît : c’est la fin de la guerre froide.'),
+    D('r-1648', 'Les traités de Westphalie mettent fin à la guerre de Trente Ans', 1648, 'Ils posent l’idée d’États souverains et égaux entre eux, qui règle encore la diplomatie d’aujourd’hui. La France en sort renforcée.'),
+    D('r-1991', 'La disparition de l’URSS', 1991, 'Le 26 décembre, Gorbatchev démissionne : quinze pays naissent de l’ancienne Union soviétique, dont la Russie et l’Ukraine.'),
   ],
   'fr-ancienne': [
     F('a-lutece', 'Comment s’appelait Paris à l’époque gallo-romaine ?', 'Lutèce|lutece', 'Le peuple gaulois qui vivait là, les Parisii, a donné son nom actuel à la ville.'),
@@ -67,6 +69,8 @@ const BY_THEME = {
     D('a-1337', 'Le début de la guerre de Cent Ans', 1337, 'Elle oppose la France et l’Angleterre jusqu’en 1453 : 116 ans en réalité.'),
     F('a-peste', 'Quelle épidémie tue entre un tiers et la moitié des Européens, de 1347 à 1352 ?', 'la peste noire|peste noire|la peste|peste', 'Partie d’Asie, elle arrive en Europe par les ports de la Méditerranée.'),
     D('a-1429', 'Jeanne d’Arc délivre Orléans', 1429, 'Elle fait sacrer Charles VII à Reims, puis est brûlée à Rouen en 1431.'),
+    D('a-843', 'Le traité de Verdun partage l’empire de Charlemagne entre ses trois petits-fils', 843, 'La part de l’ouest, confiée à Charles le Chauve, est l’ancêtre de la France ; celle de l’est, de l’Allemagne.'),
+    F('a-alienor', 'Quelle duchesse fut reine de France, puis reine d’Angleterre, au XIIe siècle ?', 'Aliénor d’Aquitaine|alienor|alienor d aquitaine', 'Elle épouse Louis VII, puis Henri II Plantagenêt : l’Aquitaine passe aux Anglais, une des racines de la guerre de Cent Ans.'),
   ],
   'fr-moderne': [
     F('m-leonard', 'Quel roi de France a fait venir Léonard de Vinci auprès de lui ?', 'François Ier|francois 1er|francois premier', 'Léonard meurt à Amboise en 1519 ; c’est pour ça que la Joconde est en France.'),
@@ -83,6 +87,9 @@ const BY_THEME = {
     D('m-1793', 'Louis XVI est guillotiné', 1793, 'Le 21 janvier. La royauté avait été abolie quelques mois plus tôt, en septembre 1792.'),
     F('m-terreur', 'Comment appelle-t-on la période de la Révolution (1793-1794) où des milliers de suspects sont guillotinés ?', 'la Terreur|terreur', 'Menée notamment par Robespierre, lui-même guillotiné en 1794.'),
     F('m-marie-antoinette', 'Quelle reine, épouse de Louis XVI, est guillotinée en 1793 ?', 'Marie-Antoinette|marie antoinette', 'Elle était la fille de l’impératrice d’Autriche, Marie-Thérèse.'),
+    F('m-mazarin', 'Quel cardinal d’origine italienne gouverne la France pendant l’enfance de Louis XIV ?', 'Mazarin|le cardinal mazarin', 'Il succède à Richelieu. La Fronde, une révolte des nobles et des Parisiens contre lui, marquera le jeune roi à vie.'),
+    F('m-colbert', 'Quel ministre de Louis XIV développe les manufactures, la marine et le commerce ?', 'Colbert|jean-baptiste colbert', 'Il crée la manufacture des Gobelins et celle des glaces, future Saint-Gobain, qui fournira les miroirs de Versailles.'),
+    D('m-1685', 'Louis XIV révoque l’édit de Nantes', 1685, 'Par l’édit de Fontainebleau. Près de 200 000 protestants fuient la France, souvent vers la Suisse, l’Angleterre ou la Prusse.'),
   ],
   'fr-contemp': [
     D('c-1830', 'Les Trois Glorieuses : Charles X est renversé', 1830, 'Louis-Philippe devient roi. Le tableau de Delacroix, La Liberté guidant le peuple, raconte ces journées.'),
@@ -100,6 +107,9 @@ const BY_THEME = {
     D('c-1968', 'Mai 68', 1968, 'Manifestations étudiantes et grèves ouvrières : la plus grande grève de l’histoire de France.'),
     D('c-1981', 'L’abolition de la peine de mort', 1981, 'Portée par le ministre de la Justice Robert Badinter, sous François Mitterrand.'),
     D('c-2002', 'L’euro remplace le franc dans les porte-monnaie', 2002, 'Le 1er janvier. Il existait déjà depuis 1999 pour les banques et les marchés.'),
+    D('c-1940', 'Le vote des pleins pouvoirs au maréchal Pétain : la fin de la IIIe République', 1940, 'Le 10 juillet, au casino de Vichy. Seuls 80 parlementaires votent contre.'),
+    D('c-1946', 'La naissance de la IVe République', 1946, 'Elle ne dure que douze ans, jusqu’au retour du général de Gaulle et à la Ve République, en 1958.'),
+    F('c-veil', 'Quelle ministre de la Santé fait voter en 1975 la loi qui autorise l’IVG ?', 'Simone Veil|veil', 'Rescapée d’Auschwitz, elle devient en 1979 la première présidente du Parlement européen élu. Elle repose au Panthéon.'),
   ],
   guerres: [
     F('g-sarajevo', 'Quel assassinat déclenche la Première Guerre mondiale, en juin 1914 ?', 'l’archiduc François-Ferdinand|francois-ferdinand|l archiduc', 'L’héritier de l’Autriche-Hongrie, tué à Sarajevo le 28 juin 1914.'),
@@ -115,6 +125,11 @@ const BY_THEME = {
     D('g-debarquement', 'Le débarquement allié en Normandie', 1944, 'Le 6 juin, le « D-Day ». Paris est libéré le 25 août.'),
     F('g-shoah', 'Comment appelle-t-on l’extermination d’environ six millions de Juifs par les nazis ?', 'la Shoah|shoah|l’Holocauste|holocauste|le génocide des juifs', 'Le camp d’Auschwitz-Birkenau est libéré par l’armée soviétique le 27 janvier 1945.'),
     F('g-hiroshima', 'Sur quelle ville japonaise tombe la première bombe atomique, le 6 août 1945 ?', 'Hiroshima', 'La deuxième frappe Nagasaki trois jours plus tard. Le Japon capitule.'),
+    D('g-chemin-dames', 'L’offensive du Chemin des Dames, suivie des mutineries', 1917, 'L’attaque du général Nivelle échoue dans un bain de sang ; des dizaines de milliers de soldats refusent ensuite de remonter au front.'),
+    F('g-munich', 'Dans quelle ville, en 1938, la France et le Royaume-Uni laissent-ils Hitler s’emparer des Sudètes ?', 'Munich', 'Daladier et Chamberlain croient sauver la paix. Moins d’un an plus tard, la guerre éclate.'),
+    F('g-pacte', 'Comment appelle-t-on l’accord signé en août 1939 entre Hitler et Staline ?', 'le pacte germano-soviétique|germano-sovietique|germano sovietique|pacte germano sovietique|molotov-ribbentrop|molotov ribbentrop', 'Les deux dictateurs se partagent en secret la Pologne. Hitler le rompt en envahissant l’URSS en juin 1941.'),
+    F('g-barbarossa', 'Quel nom de code porte l’invasion de l’URSS par l’Allemagne, le 22 juin 1941 ?', 'Barbarossa|operation barbarossa|barberousse', 'Le nom d’un empereur germanique du Moyen Âge, Frédéric Barberousse.'),
+    D('g-vel-dhiv', 'La rafle du Vél’ d’Hiv’, à Paris', 1942, 'Les 16 et 17 juillet, la police française arrête plus de 13 000 Juifs, dont environ 4 000 enfants.'),
   ],
   monde: [
     F('w-pyramides', 'Quel peuple a construit les pyramides de Gizeh ?', 'les Égyptiens|egyptiens|les anciens egyptiens', 'La plus grande, celle de Khéops, a environ 4 500 ans.'),
@@ -133,6 +148,16 @@ const BY_THEME = {
     D('w-1969', 'Les premiers pas de l’homme sur la Lune', 1969, 'Neil Armstrong, le 21 juillet (heure française), pendant la mission Apollo 11.'),
     F('w-mandela', 'Quel homme, emprisonné 27 ans, devient président de l’Afrique du Sud en 1994 ?', 'Nelson Mandela|mandela', 'Premier président noir du pays, après la fin de l’apartheid.'),
     D('w-2001', 'Les attentats du 11 septembre contre les tours du World Trade Center, à New York', 2001, 'Près de 3 000 morts. Les États-Unis entrent en guerre en Afghanistan.'),
+    D('w-1494', 'Le traité de Tordesillas partage le monde à découvrir entre l’Espagne et le Portugal', 1494, 'Une ligne nord-sud tracée dans l’Atlantique : c’est pour cela qu’on parle portugais au Brésil.'),
+    F('w-gengis', 'Quel chef mongol fonde, au début du XIIIe siècle, l’empire qui deviendra le plus grand d’un seul tenant de l’histoire ?', 'Gengis Khan|gengis|genghis khan', 'Après sa mort, l’empire mongol s’étend de la Chine à l’Europe de l’Est.'),
+    F('w-magellan', 'Quelle expédition réalise le premier tour du monde, de 1519 à 1522 ?', 'Magellan|l’expédition de Magellan|elcano', 'Magellan meurt en route, aux Philippines ; c’est Elcano qui ramène le dernier navire en Espagne.'),
+    D('w-1861', 'Le début de la guerre de Sécession aux États-Unis', 1861, 'Le Nord, présidé par Abraham Lincoln, contre le Sud esclavagiste, jusqu’en 1865. L’esclavage est aboli à la fin de la guerre.'),
+    D('w-1868', 'Le début de l’ère Meiji : le Japon s’ouvre et se modernise à marche forcée', 1868, 'L’empereur reprend le pouvoir aux shoguns. Edo devient Tokyo, la « capitale de l’Est ».'),
+    F('w-bismarck', 'Quel chancelier prussien fait l’unité de l’Allemagne, proclamée à Versailles en 1871 ?', 'Bismarck|otto von bismarck', 'L’Empire allemand est proclamé dans la galerie des Glaces, après la défaite française. L’Alsace et la Moselle deviennent allemandes.'),
+    F('w-yalta', 'Dans quelle station de Crimée Roosevelt, Churchill et Staline se retrouvent-ils en février 1945 ?', 'Yalta', 'Ils préparent l’après-guerre ; l’Europe sera bientôt coupée en deux.'),
+    D('w-1949', 'Mao proclame la République populaire de Chine', 1949, 'Le 1er octobre, à Pékin. Ses adversaires vaincus se replient sur l’île de Taïwan.'),
+    D('w-1962', 'La crise des missiles de Cuba', 1962, 'En octobre, les États-Unis et l’URSS frôlent la guerre nucléaire. Les missiles soviétiques sont finalement retirés.'),
+    D('w-1979', 'La révolution islamique en Iran', 1979, 'Le shah est chassé ; l’ayatollah Khomeini, revenu de son exil en France, prend le pouvoir.'),
   ],
   'cap-europe': [
     C('e-allemagne', 'Allemagne', 'de l’', 'Berlin', 'Capitale de l’Allemagne réunifiée depuis 1990 ; celle de l’Ouest était Bonn.'),
@@ -165,6 +190,14 @@ const BY_THEME = {
     C('e-lettonie', 'Lettonie', 'de la', 'Riga', 'Les trois pays baltes, du sud au nord : Lituanie (Vilnius), Lettonie (Riga), Estonie (Tallinn).'),
     C('e-estonie', 'Estonie', 'de l’', 'Tallinn|tallin', 'Les trois pays baltes, du sud au nord : Lituanie (Vilnius), Lettonie (Riga), Estonie (Tallinn).'),
     C('e-islande', 'Islande', 'de l’', 'Reykjavik', 'La capitale d’État la plus au nord du monde.'),
+    C('e-bosnie', 'Bosnie-Herzégovine', 'de la', 'Sarajevo', 'La ville de l’attentat de 1914. Elle a été assiégée près de quatre ans, de 1992 à 1996.'),
+    C('e-albanie', 'Albanie', 'de l’', 'Tirana', 'Ses immeubles ont été repeints de couleurs vives dans les années 2000.'),
+    C('e-macedoine', 'Macédoine du Nord', 'de la', 'Skopje', 'La ville natale de Mère Teresa.'),
+    C('e-montenegro', 'Monténégro', 'du', 'Podgorica', 'Le pays utilise l’euro sans être membre de l’Union européenne.'),
+    C('e-moldavie', 'Moldavie', 'de la', 'Chișinău|chisinau|kichinev|chisinaou', 'Se prononce à peu près « Kichinaou ». Le pays est coincé entre la Roumanie et l’Ukraine.'),
+    C('e-bielorussie', 'Biélorussie', 'de la', 'Minsk', 'Le nom du pays veut dire « Russie blanche ».'),
+    C('e-malte', 'Malte', 'de', 'La Valette|valette|valletta', 'La plus petite capitale de l’Union européenne, fortifiée par les chevaliers de Malte.'),
+    C('e-chypre', 'Chypre', 'de', 'Nicosie|nicosia', 'Coupée en deux depuis 1974 par une « ligne verte », entre le sud grec et le nord sous contrôle turc.'),
   ],
   'cap-monde': [
     C('k-etats-unis', 'États-Unis', 'des', 'Washington', 'Pas New York. Elle porte le nom du premier président.'),
@@ -199,6 +232,14 @@ const BY_THEME = {
     C('k-ethiopie', 'Éthiopie', 'de l’', 'Addis-Abeba|addis abeba', 'Siège de l’Union africaine.'),
     C('k-cote-ivoire', 'Côte d’Ivoire', 'de la', 'Yamoussoukro', 'Abidjan, la plus grande ville, reste la capitale économique.'),
     C('k-mongolie', 'Mongolie', 'de la', 'Oulan-Bator|oulan bator', 'Réputée la capitale la plus froide du monde.'),
+    C('k-kazakhstan', 'Kazakhstan', 'du', 'Astana', 'Capitale depuis 1997, à la place d’Almaty. Elle s’est appelée Noursoultan de 2019 à 2022.'),
+    C('k-birmanie', 'Birmanie (Myanmar)', 'de la', 'Naypyidaw|naypyitaw|nay pyi taw', 'Pas Rangoun : une ville nouvelle, capitale depuis 2005.'),
+    C('k-bolivie', 'Bolivie', 'de la', 'Sucre|la paz', 'Deux réponses : Sucre est la capitale officielle, mais le gouvernement siège à La Paz.'),
+    C('k-tanzanie', 'Tanzanie', 'de la', 'Dodoma', 'Pas Dar es Salaam, la plus grande ville. Le Kilimandjaro est dans le pays.'),
+    C('k-sri-lanka', 'Sri Lanka', 'du', 'Sri Jayawardenepura Kotte|kotte|colombo', 'La capitale officielle est Kotte, collée à Colombo, la plus grande ville. Les deux réponses sont acceptées.'),
+    C('k-philippines', 'Philippines', 'des', 'Manille|manila', 'Sur l’île de Luçon, la plus grande de plus de 7 000 îles.'),
+    C('k-equateur', 'Équateur', 'de l’', 'Quito', 'À environ 2 850 mètres d’altitude, tout près de la ligne de l’équateur qui a donné son nom au pays.'),
+    C('k-venezuela', 'Venezuela', 'du', 'Caracas', 'Dans une vallée à environ 900 mètres d’altitude, tout près de la mer des Caraïbes.'),
   ],
   'fr-geo': [
     F('f-regions', 'Combien de régions compte la France métropolitaine depuis 2016 ?', '13|treize', 'Plus cinq régions d’outre-mer : dix-huit en tout.'),
@@ -218,6 +259,13 @@ const BY_THEME = {
     F('f-strasbourg', 'Dans quelle ville française siège le Parlement européen ?', 'Strasbourg', 'Symbole de la réconciliation franco-allemande, au bord du Rhin.'),
     F('f-reunion', 'Dans quel océan se trouve l’île de La Réunion ?', 'l’océan Indien|ocean indien|indien', 'Près de Madagascar et de l’île Maurice.'),
     F('f-guyane', 'Quel territoire français d’Amérique du Sud accueille la base de lancement des fusées européennes ?', 'la Guyane|guyane', 'À Kourou, d’où partent les fusées Ariane.'),
+    F('f-guadeloupe', 'Quelle ville est la préfecture de la Guadeloupe ?', 'Basse-Terre|basse terre', 'Pas Pointe-à-Pitre, la plus grande ville. Basse-Terre est au pied du volcan de la Soufrière.'),
+    F('f-martinique', 'Quelle ville est la préfecture de la Martinique ?', 'Fort-de-France|fort de france', 'En 1902, l’éruption de la montagne Pelée détruit Saint-Pierre, la grande ville de l’île à l’époque.'),
+    F('f-mayotte', 'Quelle île de l’océan Indien est devenue le 101e département français, en 2011 ?', 'Mayotte', 'Elle fait partie de l’archipel des Comores, entre Madagascar et l’Afrique.'),
+    F('f-noumea', 'Quelle est la capitale de la Nouvelle-Calédonie ?', 'Nouméa|noumea', 'Dans le Pacifique, à près de 1 500 km à l’est de l’Australie.'),
+    F('f-ain', 'Quel département porte le numéro 01 ?', 'l’Ain|ain', 'Les numéros suivent à peu près l’ordre alphabétique des départements créés en 1790.'),
+    F('f-plus-grand', 'Quel est le plus grand département français ?', 'la Guyane|guyane', 'Presque aussi grande que l’Autriche. En métropole, le plus grand est la Gironde.'),
+    F('f-puys', 'Quelle chaîne de volcans s’étend près de Clermont-Ferrand ?', 'la chaîne des Puys|chaine des puys|les puys|puys', 'Environ 80 volcans endormis, dont le puy de Dôme. Inscrite au patrimoine mondial de l’Unesco depuis 2018.'),
   ],
   relief: [
     F('p-loire', 'Quel est le plus long fleuve de France ?', 'la Loire|loire', 'Environ 1 000 km, du Massif central jusqu’à l’Atlantique.'),
@@ -237,13 +285,37 @@ const BY_THEME = {
     F('p-russie', 'Quel est le plus grand pays du monde ?', 'la Russie|russie', 'Plus de 17 millions de km², sur deux continents.'),
     F('p-volga', 'Quel est le plus long fleuve d’Europe ?', 'la Volga|volga', 'Environ 3 500 km, en Russie. Elle se jette dans la mer Caspienne.'),
     F('p-gibraltar', 'Quel détroit sépare l’Espagne du Maroc ?', 'le détroit de Gibraltar|gibraltar', 'À peine 14 km séparent là l’Europe de l’Afrique.'),
+    F('p-baikal', 'Quel lac de Sibérie est le plus profond du monde ?', 'le Baïkal|baikal|lac baikal', 'Plus de 1 600 mètres de fond ; il contient à lui seul environ un cinquième de l’eau douce des lacs du monde.'),
+    F('p-k2', 'Quel est le deuxième plus haut sommet du monde ?', 'le K2|k2', 'Environ 8 600 mètres, entre le Pakistan et la Chine. On le dit plus dangereux que l’Everest.'),
+    F('p-atacama', 'Quel désert du Chili est le plus sec du monde, hors régions polaires ?', 'l’Atacama|atacama', 'Certaines stations n’y ont jamais enregistré de pluie. Les astronomes y installent leurs grands télescopes.'),
+    F('p-mariannes', 'Comment s’appelle l’endroit le plus profond des océans ?', 'la fosse des Mariannes|fosse des mariannes|mariannes', 'Près de 11 000 mètres, dans le Pacifique : l’Everest y disparaîtrait entièrement.'),
+    F('p-danube', 'Quel fleuve d’Europe traverse dix pays, un record ?', 'le Danube|danube', 'De la Forêt-Noire jusqu’à la mer Noire, en passant par Vienne, Bratislava, Budapest et Belgrade.'),
+    F('p-sancy', 'Quel est le plus haut sommet du Massif central ?', 'le puy de Sancy|puy de sancy|sancy', '1 885 mètres, un ancien volcan. La Dordogne y prend sa source.'),
+    F('p-titicaca', 'Quel grand lac d’altitude est partagé entre le Pérou et la Bolivie ?', 'le lac Titicaca|titicaca', 'À plus de 3 800 mètres, l’un des plus hauts lacs navigables du monde.'),
+    F('p-gange', 'Quel fleuve sacré de l’Inde se jette dans le golfe du Bengale ?', 'le Gange|gange', 'Les hindous s’y baignent pour se purifier, notamment à Varanasi (Bénarès).'),
+    F('p-caspienne', 'Quelle est la plus grande étendue d’eau fermée du monde, entre l’Europe et l’Asie ?', 'la mer Caspienne|caspienne|mer caspienne', 'On l’appelle mer, mais c’est en réalité un immense lac salé. La Volga s’y jette.'),
   ],
 };
 
-// Chaque fiche reçoit son idée de moyen mnémotechnique (mnemo.js), proposée par le hibou.
-export const FACTS = Object.entries(BY_THEME).flatMap(([theme, list]) => list.map((f) => ({ ...f, theme, idea: MNEMO[f.id] })));
+// Fiches retirées en novembre 2026 parce que trop évidentes (dates des guerres mondiales, capitales voisines…).
+// Elles restent ici pour que les anciennes révisions s'affichent encore, mais ne sont plus jamais proposées.
+export const RETIRED = new Set([
+  'r-1492', 'r-1789', 'r-1914', 'r-1939', 'r-1945', 'r-moyen-age', 'r-siecle', 'a-notre-dame',
+  'm-moliere', 'm-marie-antoinette', 'c-de-gaulle', 'c-1968', 'c-2002', 'g-poilus', 'g-hiroshima', 'g-debarquement',
+  'g-shoah', 'w-pyramides', 'w-washington', 'w-1969', 'w-2001', 'e-allemagne', 'e-espagne', 'e-italie',
+  'e-royaume-uni', 'e-portugal', 'e-belgique', 'e-grece', 'e-russie', 'k-japon', 'k-chine', 'k-egypte',
+  'k-algerie', 'k-tunisie', 'k-mexique', 'f-paca', 'f-ara', 'f-occitanie', 'f-hdf', 'f-na',
+  'f-ge', 'f-strasbourg', 'p-seine', 'p-mont-blanc', 'p-pyrenees', 'p-manche', 'p-everest', 'p-pacifique',
+  'p-sahara', 'p-russie', 'p-nil',
+]);
 
-export const FACT_BY_ID = Object.fromEntries(FACTS.map((f) => [f.id, f]));
+// Chaque fiche reçoit son idée de moyen mnémotechnique (mnemo.js), proposée par le hibou.
+const ALL_FACTS = Object.entries(BY_THEME).flatMap(([theme, list]) => list.map((f) => ({ ...f, theme, idea: MNEMO[f.id] })));
+
+// Les fiches proposées dans le Savoir du jour.
+export const FACTS = ALL_FACTS.filter((f) => !RETIRED.has(f.id));
+
+export const FACT_BY_ID = Object.fromEntries(ALL_FACTS.map((f) => [f.id, f]));
 
 // La question posée dans le Coffre, et la réponse attendue.
 export function factPrompt(f) {

@@ -90,7 +90,7 @@ export const CATALOG = {
     desc: 'Écoute un message, reformule-le, puis retrouve les informations.',
     why: 'Beaucoup d’oublis viennent d’une information jamais vraiment enregistrée. Reformuler (« donc jeudi 15 h, c’est ça ? ») oblige à faire attention, à produire et à donner du sens au message.',
     hard: 'À l’oral, l’information passe une seule fois. C’est exactement la situation de la vie réelle que ce jeu entraîne.',
-    steps: ['Écoute le message.', 'Reformule-le avec tes mots, à l’écrit ou en dictée.', 'Réponds aux questions sans réécouter.'],
+    steps: ['Écoute le message.', 'Reformule-le avec tes mots, à l’écrit ou en dictée.', 'Réponds aux questions sans réécouter.', 'Le lendemain, le Coffre te les redemande une seule fois : c’est là qu’on voit si le message était vraiment enregistré.'],
   },
 };
 

@@ -4,7 +4,7 @@
 import { h, screen, input, onEnter, matchAnswer, toast } from '../core/ui.js';
 import { S, save, shuffle, dayKey } from '../core/store.js';
 import { createItem, deleteItem, recordReview, queue, techUnlocked } from '../core/engine.js';
-import { THEMES, THEME_BY_ID, FACTS, factPrompt, factAnswer } from '../data/culture.js';
+import { THEMES, THEME_BY_ID, FACTS, RETIRED, factPrompt, factAnswer } from '../data/culture.js';
 import { majorWords } from '../data/major.js';
 import { majorTable } from './code.js';
 import { intro, recallBreak, resultScreen, askChecked } from './common.js';
@@ -26,6 +26,14 @@ export function removeTheme(theme) {
   const items = cultureItems(theme);
   items.forEach((i) => deleteItem(i.id));
   return items.length;
+}
+
+// Une seule fois : les fiches jugées trop évidentes quittent le Coffre, elles n'occupent plus de place dans les révisions.
+export function retireBasicFacts() {
+  if (S.records.basicFactsRetired) return;
+  S.records.basicFactsRetired = true;
+  cultureItems().filter((i) => RETIRED.has(i.extra?.fid)).forEach((i) => deleteItem(i.id));
+  save();
 }
 
 export function themeStats() {

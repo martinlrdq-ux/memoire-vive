@@ -3,6 +3,15 @@
 // items : [icône, titre, texte] ; tab et cta : l'onglet à ouvrir et le libellé du bouton (facultatifs).
 export const NEWS = [
   {
+    id: '2026-11-15-visages',
+    title: 'Des visages, des messages et des fiches revus',
+    items: [
+      ['🧑‍🤝‍🧑', 'Des visages tous différents', 'Forme de la tête, yeux, sourcils, nez, oreilles : chaque visage a maintenant sa morphologie. Plus de coiffures (afro, tresses, boucles, crâne rasé…), et beaucoup moins de lunettes. Ceux déjà dans ton Coffre gardent leur dessin.'],
+      ['📞', 'Message reçu, plus réaliste', 'Fini le numéro de téléphone à 10 chiffres à retenir d’une seule écoute : il s’affiche sur ton écran dans la vraie vie. On te demande ce qui compte : qui, pourquoi, avant quand. Le Coffre te redemande le message une seule fois, le lendemain.'],
+      ['🧭', 'Savoir du jour : fini les évidences', '51 fiches trop faciles disparaissent (1914, Berlin, la Seine…) et 57 fiches plus exigeantes arrivent : Westphalie, Mazarin, Munich, Astana, la fosse des Mariannes… chacune avec son idée du hibou.'],
+    ],
+  },
+  {
     id: '2026-11-05-niveaux',
     title: 'Des niveaux plus clairs',
     items: [
