@@ -2,24 +2,29 @@
 // plus, au choix, la comparaison avec quelqu'un qu'on connaît déjà sous ce prénom.
 import { h, input, onEnter, matchAnswer, toast } from '../core/ui.js';
 import { S, save, pick, shuffle } from '../core/store.js';
-import { NAMES_F, NAMES_M, JOBS } from '../data/people.js';
+import { namesFor, JOBS } from '../data/people.js';
 import { faceSVG, faceTraits, faceHighlights, faceSignature, FACE_V } from '../core/faces.js';
 import { levelInfo, startBatch, createItem, recordReview } from '../core/engine.js';
 import { intro, recallBreak, resultScreen, askChecked } from './common.js';
 
 // Autant de femmes que d'hommes, et pas deux visages avec la même coiffure dans une série.
+// Le visage d'abord, le prénom ensuite : il doit aller avec l'âge et l'origine de la personne.
 export function makePeople(n, avoid = []) {
-  const used = new Set([...(S.usedPools.names || []), ...avoid]);
+  const recent = S.usedPools.names || [];
+  const taken = new Set(avoid);
   const looks = new Set();
   const first = Math.random() < 0.5;
   const out = [];
   while (out.length < n) {
     const female = out.length % 2 === 0 ? first : !first;
-    const name = pick(female ? NAMES_F : NAMES_M);
-    if (used.has(name) && used.size < NAMES_F.length + NAMES_M.length - 10) continue;
-    used.add(name);
     let seed, tries = 0;
     do seed = Math.floor(Math.random() * 1e9); while (looks.has(faceSignature(seed, female)) && ++tries < 40);
+    // Parmi les prénoms possibles, un jamais vu récemment, sinon celui qui l'a été il y a le plus longtemps.
+    const names = namesFor(faceTraits(seed, female)).filter((x) => !taken.has(x));
+    if (!names.length) continue;
+    const fresh = names.filter((x) => !recent.includes(x));
+    const name = fresh.length ? pick(fresh) : names.reduce((a, b) => (recent.lastIndexOf(b) < recent.lastIndexOf(a) ? b : a));
+    taken.add(name);
     looks.add(faceSignature(seed, female));
     out.push({ name, female, job: pick(JOBS)[female ? 1 : 0], seed });
   }

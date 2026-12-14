@@ -5,15 +5,15 @@
 import { MNEMO } from './mnemo.js';
 
 export const THEMES = [
-  { id: 'reperes', group: 'Histoire', icon: '🧭', name: 'Les grands repères', desc: 'Les grandes périodes et les dates clés : le squelette sur lequel tout le reste s’accroche.' },
-  { id: 'fr-ancienne', group: 'Histoire', icon: '🛡️', name: 'France : de la Gaule au Moyen Âge', desc: 'Les Gaulois, Clovis, les croisades, Jeanne d’Arc.' },
-  { id: 'fr-moderne', group: 'Histoire', icon: '👑', name: 'France : de la Renaissance à la Révolution', desc: 'François Ier, les guerres de Religion, Louis XIV, 1789.' },
+  { id: 'reperes', group: 'Histoire', icon: '🧭', name: 'Les grands repères', desc: 'Les dates qui structurent l’histoire : le squelette sur lequel tout le reste s’accroche.' },
+  { id: 'fr-ancienne', group: 'Histoire', icon: '🛡️', name: 'France : de la Gaule au Moyen Âge', desc: 'De Charles Martel à Jeanne d’Arc : traités, batailles et dynasties.' },
+  { id: 'fr-moderne', group: 'Histoire', icon: '👑', name: 'France : de la Renaissance à la Révolution', desc: 'Les guerres de Religion, le siècle de Louis XIV, la Révolution.' },
   { id: 'fr-contemp', group: 'Histoire', icon: '🗳️', name: 'France : XIXe et XXe siècles', desc: 'Les Républiques, l’école, la laïcité, les grandes lois.' },
   { id: 'guerres', group: 'Histoire', icon: '🎖️', name: 'Les deux guerres mondiales', desc: '1914-1918 et 1939-1945.' },
   { id: 'monde', group: 'Histoire', icon: '🌍', name: 'Histoire du monde', desc: 'Empires, grandes découvertes, révolutions.' },
-  { id: 'cap-europe', group: 'Géographie', icon: '🏰', name: 'Capitales d’Europe', desc: 'Trente pays, des Balkans à la Baltique, au-delà des évidences.' },
-  { id: 'cap-monde', group: 'Géographie', icon: '🗺️', name: 'Capitales du monde', desc: 'Les grands pays des autres continents.' },
-  { id: 'fr-geo', group: 'Géographie', icon: '📍', name: 'La France : régions et grandes villes', desc: 'Les 13 régions, leurs chefs-lieux, l’outre-mer.' },
+  { id: 'cap-europe', group: 'Géographie', icon: '🏰', name: 'Capitales d’Europe', desc: 'Balkans, pays baltes, Caucase, micro-États : celles qu’on confond ou qu’on oublie.' },
+  { id: 'cap-monde', group: 'Géographie', icon: '🗺️', name: 'Capitales du monde', desc: 'D’Afrique, d’Asie, d’Amérique et d’Océanie : pas Tokyo ni Ottawa, les autres.' },
+  { id: 'fr-geo', group: 'Géographie', icon: '📍', name: 'La France : préfectures et outre-mer', desc: 'Les préfectures qu’on oublie, les départements, l’outre-mer.' },
   { id: 'relief', group: 'Géographie', icon: '⛰️', name: 'Fleuves, montagnes, océans et déserts', desc: 'En France et dans le monde.' },
 ];
 
@@ -54,6 +54,10 @@ const BY_THEME = {
     D('r-1989', 'La chute du mur de Berlin', 1989, 'Le 9 novembre. Deux ans plus tard, l’URSS disparaît : c’est la fin de la guerre froide.'),
     D('r-1648', 'Les traités de Westphalie mettent fin à la guerre de Trente Ans', 1648, 'Ils posent l’idée d’États souverains et égaux entre eux, qui règle encore la diplomatie d’aujourd’hui. La France en sort renforcée.'),
     D('r-1991', 'La disparition de l’URSS', 1991, 'Le 26 décembre, Gorbatchev démissionne : quinze pays naissent de l’ancienne Union soviétique, dont la Russie et l’Ukraine.'),
+    D('r-313', 'L’édit de Milan : l’empereur Constantin autorise le christianisme', 313, 'Après des décennies de persécutions, les chrétiens peuvent pratiquer librement. À la fin du siècle, leur religion devient celle de l’Empire.'),
+    D('r-1571', 'La bataille navale de Lépante, perdue par les Ottomans', 1571, 'Au large de la Grèce, une flotte chrétienne menée par l’Espagne et Venise les arrête en Méditerranée. Cervantès, l’auteur de Don Quichotte, y perd l’usage de la main gauche.'),
+    D('r-1713', 'Les traités d’Utrecht closent la guerre de Succession d’Espagne', 1713, 'Un petit-fils de Louis XIV garde le trône d’Espagne, et les Britanniques obtiennent Gibraltar, qu’ils ont toujours.'),
+    D('r-1885', 'La conférence de Berlin fixe les règles du partage de l’Afrique', 1885, 'Réunies par Bismarck depuis novembre 1884, les puissances européennes décident sans inviter un seul Africain.'),
   ],
   'fr-ancienne': [
     F('a-lutece', 'Comment s’appelait Paris à l’époque gallo-romaine ?', 'Lutèce|lutece', 'Le peuple gaulois qui vivait là, les Parisii, a donné son nom actuel à la ville.'),
@@ -71,6 +75,10 @@ const BY_THEME = {
     D('a-1429', 'Jeanne d’Arc délivre Orléans', 1429, 'Elle fait sacrer Charles VII à Reims, puis est brûlée à Rouen en 1431.'),
     D('a-843', 'Le traité de Verdun partage l’empire de Charlemagne entre ses trois petits-fils', 843, 'La part de l’ouest, confiée à Charles le Chauve, est l’ancêtre de la France ; celle de l’est, de l’Allemagne.'),
     F('a-alienor', 'Quelle duchesse fut reine de France, puis reine d’Angleterre, au XIIe siècle ?', 'Aliénor d’Aquitaine|alienor|alienor d aquitaine', 'Elle épouse Louis VII, puis Henri II Plantagenêt : l’Aquitaine passe aux Anglais, une des racines de la guerre de Cent Ans.'),
+    D('a-911', 'Le traité de Saint-Clair-sur-Epte donne au chef viking Rollon la future Normandie', 911, 'Le roi Charles le Simple achète ainsi la paix. « Normandie » veut dire le pays des hommes du Nord.'),
+    D('a-1302', 'Philippe le Bel réunit les premiers états généraux', 1302, 'Clergé, noblesse et tiers état soutiennent le roi contre le pape. Les derniers s’ouvriront en mai 1789.'),
+    D('a-1415', 'La bataille d’Azincourt, désastre de la chevalerie française', 1415, 'Les archers anglais d’Henri V déciment des chevaliers embourbés, un jour d’octobre, en pleine guerre de Cent Ans.'),
+    F('a-templiers', 'Quel roi fait arrêter tous les Templiers de France le même jour, en octobre 1307 ?', 'Philippe le Bel|Philippe IV', 'Un vendredi 13. Il leur devait beaucoup d’argent et voulait leurs richesses.'),
   ],
   'fr-moderne': [
     F('m-leonard', 'Quel roi de France a fait venir Léonard de Vinci auprès de lui ?', 'François Ier|francois 1er|francois premier', 'Léonard meurt à Amboise en 1519 ; c’est pour ça que la Joconde est en France.'),
@@ -90,6 +98,10 @@ const BY_THEME = {
     F('m-mazarin', 'Quel cardinal d’origine italienne gouverne la France pendant l’enfance de Louis XIV ?', 'Mazarin|le cardinal mazarin', 'Il succède à Richelieu. La Fronde, une révolte des nobles et des Parisiens contre lui, marquera le jeune roi à vie.'),
     F('m-colbert', 'Quel ministre de Louis XIV développe les manufactures, la marine et le commerce ?', 'Colbert|jean-baptiste colbert', 'Il crée la manufacture des Gobelins et celle des glaces, future Saint-Gobain, qui fournira les miroirs de Versailles.'),
     D('m-1685', 'Louis XIV révoque l’édit de Nantes', 1685, 'Par l’édit de Fontainebleau. Près de 200 000 protestants fuient la France, souvent vers la Suisse, l’Angleterre ou la Prusse.'),
+    F('m-sully', 'Quel ministre d’Henri IV redresse les finances du royaume et défend « labourage et pâturage » ?', 'Sully|le duc de sully', 'Il fait aussi construire des routes et planter des ormes le long des chemins.'),
+    D('m-1661', 'À la mort de Mazarin, Louis XIV décide de gouverner seul', 1661, 'Il a 22 ans et ne prendra plus de premier ministre. La même année, il fait arrêter Fouquet, son surintendant des finances.'),
+    F('m-varennes', 'Dans quelle ville Louis XVI en fuite est-il arrêté, en juin 1791 ?', 'Varennes|varennes-en-argonne', 'Reconnu sur la route, il est ramené à Paris. La confiance entre le roi et le peuple est brisée.'),
+    D('m-1720', 'La banqueroute du système de Law, premier krach français', 1720, 'L’Écossais John Law avait lancé le papier-monnaie et une bulle sur les terres de Louisiane. Les Français se méfieront longtemps des billets.'),
   ],
   'fr-contemp': [
     D('c-1830', 'Les Trois Glorieuses : Charles X est renversé', 1830, 'Louis-Philippe devient roi. Le tableau de Delacroix, La Liberté guidant le peuple, raconte ces journées.'),
@@ -110,6 +122,10 @@ const BY_THEME = {
     D('c-1940', 'Le vote des pleins pouvoirs au maréchal Pétain : la fin de la IIIe République', 1940, 'Le 10 juillet, au casino de Vichy. Seuls 80 parlementaires votent contre.'),
     D('c-1946', 'La naissance de la IVe République', 1946, 'Elle ne dure que douze ans, jusqu’au retour du général de Gaulle et à la Ve République, en 1958.'),
     F('c-veil', 'Quelle ministre de la Santé fait voter en 1975 la loi qui autorise l’IVG ?', 'Simone Veil|veil', 'Rescapée d’Auschwitz, elle devient en 1979 la première présidente du Parlement européen élu. Elle repose au Panthéon.'),
+    F('c-thiers', 'Qui fut le premier président de la IIIe République ?', 'Adolphe Thiers|thiers', 'Élu en août 1871, juste après avoir écrasé la Commune de Paris.'),
+    D('c-1884', 'La loi Waldeck-Rousseau autorise les syndicats', 1884, 'Les ouvriers et les patrons peuvent enfin s’organiser. C’est encore une des bases du droit syndical.'),
+    D('c-1954', 'La défaite française de Diên Biên Phu, en Indochine', 1954, 'Après 56 jours de siège, l’armée française capitule le 7 mai. La guerre d’Algérie commence en novembre de la même année.'),
+    F('c-sedan', 'Dans quelle ville des Ardennes Napoléon III est-il fait prisonnier, en septembre 1870 ?', 'Sedan', 'Deux jours plus tard, la République est proclamée à Paris. Les Allemands perceront de nouveau le front à Sedan en mai 1940.'),
   ],
   guerres: [
     F('g-sarajevo', 'Quel assassinat déclenche la Première Guerre mondiale, en juin 1914 ?', 'l’archiduc François-Ferdinand|francois-ferdinand|l archiduc', 'L’héritier de l’Autriche-Hongrie, tué à Sarajevo le 28 juin 1914.'),
@@ -130,6 +146,10 @@ const BY_THEME = {
     F('g-pacte', 'Comment appelle-t-on l’accord signé en août 1939 entre Hitler et Staline ?', 'le pacte germano-soviétique|germano-sovietique|germano sovietique|pacte germano sovietique|molotov-ribbentrop|molotov ribbentrop', 'Les deux dictateurs se partagent en secret la Pologne. Hitler le rompt en envahissant l’URSS en juin 1941.'),
     F('g-barbarossa', 'Quel nom de code porte l’invasion de l’URSS par l’Allemagne, le 22 juin 1941 ?', 'Barbarossa|operation barbarossa|barberousse', 'Le nom d’un empereur germanique du Moyen Âge, Frédéric Barberousse.'),
     D('g-vel-dhiv', 'La rafle du Vél’ d’Hiv’, à Paris', 1942, 'Les 16 et 17 juillet, la police française arrête plus de 13 000 Juifs, dont environ 4 000 enfants.'),
+    F('g-brest-litovsk', 'Quel traité fait sortir la Russie de la Première Guerre mondiale, en mars 1918 ?', 'Brest-Litovsk|brest litovsk', 'Lénine cède d’immenses territoires pour sauver sa révolution. La ville est aujourd’hui en Biélorussie.'),
+    F('g-rethondes', 'Dans quelle clairière de la forêt de Compiègne l’armistice de 1918 est-il signé ?', 'Rethondes', 'Dans un wagon. Hitler y fera signer l’armistice de juin 1940, par revanche, dans le même wagon.'),
+    F('g-el-alamein', 'Quelle bataille d’Égypte, à l’automne 1942, voit Montgomery battre Rommel ?', 'El-Alamein|el alamein|alamein', 'Elle sauve le canal de Suez et annonce la fin des forces de l’Axe en Afrique du Nord.'),
+    F('g-overlord', 'Quel était le nom de code du débarquement et de la bataille de Normandie, en 1944 ?', 'Overlord|operation overlord', 'Le débarquement proprement dit, le 6 juin, s’appelait Neptune.'),
   ],
   monde: [
     F('w-pyramides', 'Quel peuple a construit les pyramides de Gizeh ?', 'les Égyptiens|egyptiens|les anciens egyptiens', 'La plus grande, celle de Khéops, a environ 4 500 ans.'),
@@ -158,6 +178,11 @@ const BY_THEME = {
     D('w-1949', 'Mao proclame la République populaire de Chine', 1949, 'Le 1er octobre, à Pékin. Ses adversaires vaincus se replient sur l’île de Taïwan.'),
     D('w-1962', 'La crise des missiles de Cuba', 1962, 'En octobre, les États-Unis et l’URSS frôlent la guerre nucléaire. Les missiles soviétiques sont finalement retirés.'),
     D('w-1979', 'La révolution islamique en Iran', 1979, 'Le shah est chassé ; l’ayatollah Khomeini, revenu de son exil en France, prend le pouvoir.'),
+    D('w-1804', 'Haïti proclame son indépendance, après la révolte victorieuse des esclaves', 1804, 'Le premier État né d’une révolte d’esclaves. Toussaint Louverture, son héros, était mort prisonnier en France l’année précédente.'),
+    D('w-1911', 'La révolution chinoise qui met fin à l’Empire', 1911, 'Elle éclate en octobre. Puyi, le dernier empereur, a six ans quand il abdique en février 1912.'),
+    F('w-bolivar', 'Quel général vénézuélien a libéré de l’Espagne une grande partie de l’Amérique du Sud ?', 'Simón Bolívar|simon bolivar|bolivar', 'On l’appelle le Libertador. La Bolivie lui doit son nom.'),
+    D('w-1956', 'La crise de Suez : Nasser nationalise le canal', 1956, 'La France, le Royaume-Uni et Israël attaquent l’Égypte, puis reculent sous la pression des États-Unis et de l’URSS : la fin d’une époque pour les empires.'),
+    D('w-1995', 'Les accords de Dayton mettent fin à la guerre de Bosnie', 1995, 'Négociés sur une base américaine et signés à Paris, quelques mois après le massacre de Srebrenica.'),
   ],
   'cap-europe': [
     C('e-allemagne', 'Allemagne', 'de l’', 'Berlin', 'Capitale de l’Allemagne réunifiée depuis 1990 ; celle de l’Ouest était Bonn.'),
@@ -198,6 +223,11 @@ const BY_THEME = {
     C('e-bielorussie', 'Biélorussie', 'de la', 'Minsk', 'Le nom du pays veut dire « Russie blanche ».'),
     C('e-malte', 'Malte', 'de', 'La Valette|valette|valletta', 'La plus petite capitale de l’Union européenne, fortifiée par les chevaliers de Malte.'),
     C('e-chypre', 'Chypre', 'de', 'Nicosie|nicosia', 'Coupée en deux depuis 1974 par une « ligne verte », entre le sud grec et le nord sous contrôle turc.'),
+    C('e-kosovo', 'Kosovo', 'du', 'Pristina|prishtina', 'Le pays a proclamé son indépendance en 2008 ; la Serbie et plusieurs États ne la reconnaissent pas.'),
+    C('e-liechtenstein', 'Liechtenstein', 'du', 'Vaduz', 'Une principauté de moins de 50 000 habitants, coincée entre la Suisse et l’Autriche.'),
+    C('e-georgie', 'Géorgie', 'de la', 'Tbilissi|tbilisi', 'Son nom vient des sources chaudes sur lesquelles elle est bâtie.'),
+    C('e-armenie', 'Arménie', 'de l’', 'Erevan|yerevan', 'Par temps clair, on y voit le mont Ararat, qui se trouve en Turquie.'),
+    C('e-azerbaidjan', 'Azerbaïdjan', 'de l’', 'Bakou|baku', 'Au bord de la mer Caspienne, à environ 28 mètres sous le niveau des océans. Le pétrole a fait sa fortune.'),
   ],
   'cap-monde': [
     C('k-etats-unis', 'États-Unis', 'des', 'Washington', 'Pas New York. Elle porte le nom du premier président.'),
@@ -240,6 +270,29 @@ const BY_THEME = {
     C('k-philippines', 'Philippines', 'des', 'Manille|manila', 'Sur l’île de Luçon, la plus grande de plus de 7 000 îles.'),
     C('k-equateur', 'Équateur', 'de l’', 'Quito', 'À environ 2 850 mètres d’altitude, tout près de la ligne de l’équateur qui a donné son nom au pays.'),
     C('k-venezuela', 'Venezuela', 'du', 'Caracas', 'Dans une vallée à environ 900 mètres d’altitude, tout près de la mer des Caraïbes.'),
+    C('k-nepal', 'Népal', 'du', 'Katmandou|kathmandu|kathmandou', 'Le départ des expéditions vers l’Everest.'),
+    C('k-cambodge', 'Cambodge', 'du', 'Phnom Penh|phnom-penh|pnom penh', 'Les temples d’Angkor, eux, sont à plus de 300 km au nord.'),
+    C('k-laos', 'Laos', 'du', 'Vientiane', 'Sur le Mékong, juste en face de la Thaïlande.'),
+    C('k-ouzbekistan', 'Ouzbékistan', 'de l’', 'Tachkent|tashkent', 'Samarcande est plus célèbre, mais c’est Tachkent la capitale.'),
+    C('k-ghana', 'Ghana', 'du', 'Accra', 'L’un des premiers pays d’Afrique subsaharienne à devenir indépendant, dès 1957.'),
+    C('k-cameroun', 'Cameroun', 'du', 'Yaoundé|yaounde', 'Pas Douala, le grand port et la ville la plus active du pays.'),
+    C('k-burkina', 'Burkina Faso', 'du', 'Ouagadougou', 'On dit simplement « Ouaga ». Elle accueille le plus grand festival de cinéma africain, le Fespaco.'),
+    C('k-madagascar', 'Madagascar', 'de', 'Antananarivo|tananarive', 'Son nom signifie « la ville des mille ». Les Français disaient Tananarive.'),
+    C('k-ouganda', 'Ouganda', 'de l’', 'Kampala', 'Près du lac Victoria, sur une série de collines.'),
+    C('k-rwanda', 'Rwanda', 'du', 'Kigali', 'Le pays aux mille collines, marqué par le génocide des Tutsi en 1994.'),
+    C('k-zambie', 'Zambie', 'de la', 'Lusaka', 'Le pays partage les chutes Victoria avec le Zimbabwe.'),
+    C('k-mozambique', 'Mozambique', 'du', 'Maputo', 'Un port de l’océan Indien, tout au sud du pays. On y parle portugais.'),
+    C('k-angola', 'Angola', 'de l’', 'Luanda', 'Un grand port pétrolier sur l’Atlantique, où l’on parle portugais.'),
+    C('k-namibie', 'Namibie', 'de la', 'Windhoek', 'Ancienne colonie allemande, au bord du désert du Namib.'),
+    C('k-uruguay', 'Uruguay', 'de l’', 'Montevideo', 'Face à Buenos Aires, de l’autre côté du Río de la Plata. La première Coupe du monde de football s’y est jouée, en 1930.'),
+    C('k-paraguay', 'Paraguay', 'du', 'Asuncion|asunción|assomption', 'Son nom veut dire « Assomption » : elle a été fondée un 15 août, en 1537.'),
+    C('k-honduras', 'Honduras', 'du', 'Tegucigalpa', 'Une ville de montagne, longtemps connue pour son aéroport à l’approche très délicate.'),
+    C('k-nicaragua', 'Nicaragua', 'du', 'Managua', 'Au bord d’un lac. Un séisme l’a ravagée en 1972.'),
+    C('k-jamaique', 'Jamaïque', 'de la', 'Kingston', 'La ville du reggae, où Bob Marley a grandi.'),
+    C('k-oman', 'Oman', 'd’', 'Mascate|muscat', 'Un port serré entre la mer et des montagnes arides, près du détroit d’Ormuz.'),
+    C('k-botswana', 'Botswana', 'du', 'Gaborone', 'Le pays du delta de l’Okavango et de ses éléphants.'),
+    C('k-papouasie', 'Papouasie-Nouvelle-Guinée', 'de la', 'Port Moresby|port-moresby', 'On parle plus de 800 langues dans le pays, un record mondial.'),
+    C('k-turkmenistan', 'Turkménistan', 'du', 'Achgabat|ashgabat|achkhabad', 'Une ville de marbre blanc posée au bord du désert du Karakoum.'),
   ],
   'fr-geo': [
     F('f-regions', 'Combien de régions compte la France métropolitaine depuis 2016 ?', '13|treize', 'Plus cinq régions d’outre-mer : dix-huit en tout.'),
@@ -266,6 +319,13 @@ const BY_THEME = {
     F('f-ain', 'Quel département porte le numéro 01 ?', 'l’Ain|ain', 'Les numéros suivent à peu près l’ordre alphabétique des départements créés en 1790.'),
     F('f-plus-grand', 'Quel est le plus grand département français ?', 'la Guyane|guyane', 'Presque aussi grande que l’Autriche. En métropole, le plus grand est la Gironde.'),
     F('f-puys', 'Quelle chaîne de volcans s’étend près de Clermont-Ferrand ?', 'la chaîne des Puys|chaine des puys|les puys|puys', 'Environ 80 volcans endormis, dont le puy de Dôme. Inscrite au patrimoine mondial de l’Unesco depuis 2018.'),
+    F('f-lozere', 'Quelle ville est la préfecture de la Lozère ?', 'Mende', 'Le département le moins peuplé de France.'),
+    F('f-cantal', 'Quelle ville est la préfecture du Cantal ?', 'Aurillac', 'La ville accueille chaque été un grand festival de théâtre de rue, et fut la capitale du parapluie.'),
+    F('f-creuse', 'Quelle ville est la préfecture de la Creuse ?', 'Guéret|gueret', 'Les maçons de la Creuse partaient à pied bâtir Paris.'),
+    F('f-ardeche', 'Quelle ville est la préfecture de l’Ardèche ?', 'Privas', 'La plus petite préfecture d’un département de métropole par sa population. C’est aussi le pays de la crème de marrons.'),
+    F('f-meuse', 'Quelle ville est la préfecture de la Meuse ?', 'Bar-le-Duc|bar le duc', 'De là partait la Voie sacrée, la route qui ravitaillait Verdun en 1916.'),
+    F('f-haute-loire', 'Quelle ville est la préfecture de la Haute-Loire ?', 'Le Puy-en-Velay|le puy en velay|le puy|puy en velay', 'Point de départ d’un des chemins de Saint-Jacques, et capitale de la lentille verte.'),
+    F('f-vendee', 'Quelle ville est la préfecture de la Vendée ?', 'La Roche-sur-Yon|la roche sur yon|roche sur yon', 'Napoléon l’a fait bâtir en 1804 pour mieux tenir une région révoltée.'),
   ],
   relief: [
     F('p-loire', 'Quel est le plus long fleuve de France ?', 'la Loire|loire', 'Environ 1 000 km, du Massif central jusqu’à l’Atlantique.'),
@@ -294,10 +354,18 @@ const BY_THEME = {
     F('p-titicaca', 'Quel grand lac d’altitude est partagé entre le Pérou et la Bolivie ?', 'le lac Titicaca|titicaca', 'À plus de 3 800 mètres, l’un des plus hauts lacs navigables du monde.'),
     F('p-gange', 'Quel fleuve sacré de l’Inde se jette dans le golfe du Bengale ?', 'le Gange|gange', 'Les hindous s’y baignent pour se purifier, notamment à Varanasi (Bénarès).'),
     F('p-caspienne', 'Quelle est la plus grande étendue d’eau fermée du monde, entre l’Europe et l’Asie ?', 'la mer Caspienne|caspienne|mer caspienne', 'On l’appelle mer, mais c’est en réalité un immense lac salé. La Volga s’y jette.'),
+    F('p-bosphore', 'Quel détroit coupe Istanbul en deux, entre l’Europe et l’Asie ?', 'le Bosphore|bosphore|détroit du bosphore', 'Il relie la mer Noire à la mer de Marmara.'),
+    F('p-aconcagua', 'Quel est le plus haut sommet d’Amérique ?', 'l’Aconcagua|aconcagua', 'Près de 6 960 mètres, en Argentine, dans la cordillère des Andes.'),
+    F('p-malacca', 'Quel détroit très fréquenté passe entre la Malaisie et l’île de Sumatra ?', 'le détroit de Malacca|malacca', 'Une bonne partie du commerce mondial y passe, entre l’océan Indien et la mer de Chine.'),
+    F('p-ormuz', 'Quel détroit, entre l’Iran et Oman, ferme le golfe Persique ?', 'le détroit d’Ormuz|ormuz|hormuz', 'Une grande part du pétrole mondial transporté par mer passe par là.'),
+    F('p-gerbier', 'Au pied de quel mont d’Ardèche la Loire prend-elle sa source ?', 'le mont Gerbier-de-Jonc|gerbier de jonc|gerbier', 'Un ancien dôme volcanique de 1 551 mètres. La Loire part donc du sud pour finir à l’ouest.'),
+    F('p-tanganyika', 'Quel lac d’Afrique est le deuxième plus profond du monde, après le Baïkal ?', 'le lac Tanganyika|tanganyika', 'Près de 1 470 mètres de fond, entre la Tanzanie, la République démocratique du Congo, le Burundi et la Zambie.'),
+    F('p-mekong', 'Quel grand fleuve d’Asie traverse le Laos et le Cambodge avant son delta au Viêt Nam ?', 'le Mékong|mekong', 'Il naît sur le plateau tibétain et parcourt plus de 4 000 km.'),
+    F('p-elbrouz', 'Quel volcan du Caucase est le plus haut sommet de Russie ?', 'l’Elbrouz|elbrouz|elbrus', '5 642 mètres : plus haut que le mont Blanc. Selon où l’on place la limite de l’Europe, il en est le toit.'),
   ],
 };
 
-// Fiches retirées en novembre 2026 parce que trop évidentes (dates des guerres mondiales, capitales voisines…).
+// Fiches retirées en novembre puis en décembre 2026 parce que trop évidentes (dates des guerres mondiales, capitales voisines…).
 // Elles restent ici pour que les anciennes révisions s'affichent encore, mais ne sont plus jamais proposées.
 export const RETIRED = new Set([
   'r-1492', 'r-1789', 'r-1914', 'r-1939', 'r-1945', 'r-moyen-age', 'r-siecle', 'a-notre-dame',
@@ -307,6 +375,17 @@ export const RETIRED = new Set([
   'k-algerie', 'k-tunisie', 'k-mexique', 'f-paca', 'f-ara', 'f-occitanie', 'f-hdf', 'f-na',
   'f-ge', 'f-strasbourg', 'p-seine', 'p-mont-blanc', 'p-pyrenees', 'p-manche', 'p-everest', 'p-pacifique',
   'p-sahara', 'p-russie', 'p-nil',
+  // Décembre 2026 : encore trop connu. Reste ce qu'un adulte cultivé peut hésiter à répondre.
+  'r-ecriture', 'r-800', 'r-1515', 'r-1989', 'r-contemporaine', 'r-temps-modernes', 'a-lutece', 'a-vercingetorix', 'a-clovis',
+  'a-peste', 'a-saint-louis', 'm-leonard', 'm-richelieu', 'm-louis14', 'm-lumieres', 'm-terreur', 'c-ferry', 'c-dreyfus',
+  'c-napoleon3', 'g-sarajevo', 'g-petain', 'g-moulin', 'g-18-juin', 'g-stalingrad', 'w-alexandre', 'w-incas', 'w-mandela',
+  'w-gama', 'w-magellan', 'e-suisse', 'e-pays-bas', 'e-autriche', 'e-irlande', 'e-pologne', 'e-ukraine', 'e-suede',
+  'e-norvege', 'e-danemark', 'e-finlande', 'e-tcheque', 'e-hongrie', 'e-roumanie', 'e-bulgarie', 'e-croatie', 'e-serbie',
+  'e-islande', 'k-etats-unis', 'k-canada', 'k-inde', 'k-bresil', 'k-australie', 'k-maroc', 'k-turquie', 'k-argentine',
+  'k-senegal', 'k-coree', 'k-vietnam', 'k-thailande', 'k-iran', 'k-arabie', 'k-chili', 'k-perou', 'k-colombie',
+  'k-cuba', 'k-kenya', 'k-philippines', 'k-venezuela', 'f-regions', 'f-pdl', 'f-bretagne', 'f-normandie', 'f-bfc',
+  'f-cvl', 'f-corse', 'f-reunion', 'f-guyane', 'f-mayotte', 'f-ain', 'f-puys', 'p-loire', 'p-rhone',
+  'p-garonne', 'p-leman', 'p-amazone', 'p-andes', 'p-gibraltar', 'p-gange',
 ]);
 
 // Chaque fiche reçoit son idée de moyen mnémotechnique (mnemo.js), proposée par le hibou.
@@ -329,11 +408,9 @@ export function factAnswer(f) {
 
 // Listes toutes prêtes, à ranger dans un palais (une liste dans l'ordre, c'est ce qu'il fait de mieux).
 export const LISTS = [
-  { id: 'periodes', theme: 'reperes', title: 'Les cinq grandes périodes de l’histoire', items: ['Préhistoire', 'Antiquité', 'Moyen Âge', 'Temps modernes', 'Époque contemporaine'] },
   { id: 'dynasties', theme: 'fr-ancienne', title: 'Les dynasties des rois de France, dans l’ordre', items: ['Mérovingiens', 'Carolingiens', 'Capétiens', 'Valois', 'Bourbons'] },
   { id: 'rois', theme: 'fr-moderne', title: 'Les rois de France, d’Henri IV à Louis-Philippe', items: ['Henri IV', 'Louis XIII', 'Louis XIV', 'Louis XV', 'Louis XVI', 'Louis XVIII', 'Charles X', 'Louis-Philippe'] },
   { id: 'presidents', theme: 'fr-contemp', title: 'Les présidents de la Ve République', items: ['de Gaulle', 'Pompidou', 'Giscard d’Estaing', 'Mitterrand', 'Chirac', 'Sarkozy', 'Hollande', 'Macron'] },
   { id: 'cee', theme: 'monde', title: 'Les six pays fondateurs de l’Europe (1957)', items: ['France', 'Allemagne', 'Italie', 'Belgique', 'Pays-Bas', 'Luxembourg'] },
   { id: 'merveilles', theme: 'monde', title: 'Les sept merveilles du monde antique', items: ['pyramide de Khéops', 'jardins de Babylone', 'statue de Zeus', 'temple d’Artémis', 'mausolée d’Halicarnasse', 'colosse de Rhodes', 'phare d’Alexandrie'] },
-  { id: 'fleuves', theme: 'relief', title: 'Les cinq grands fleuves de France', items: ['Loire', 'Seine', 'Rhône', 'Garonne', 'Rhin'] },
 ];

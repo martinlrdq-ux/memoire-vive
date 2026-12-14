@@ -1,10 +1,11 @@
 // Le Coffre : révision en rappel libre, correction immédiate, note honnête.
-import { h, screen, input, onEnter, matchAnswer, norm, digitScore, listScore, pointsPop, esc } from '../core/ui.js';
+import { h, screen, input, onEnter, matchAnswer, norm, listScore, pointsPop, esc } from '../core/ui.js';
 import { S, dayKey, dayDiff, shuffle } from '../core/store.js';
 import { recordReview, recordLoci } from '../core/engine.js';
 import { faceSVG } from '../core/faces.js';
 import { speak } from '../core/speech.js';
-import { gradeFor, listResultView, digitDiff } from './common.js';
+import { gradeFor, listResultView, codeView, codeFields, codeScore, codeDiff, firstWordButton, fillFirst, GIVEN_GRADE } from './common.js';
+import { codeParts, codeSize } from '../data/codes.js';
 import { THEME_BY_ID, FACT_BY_ID } from '../data/culture.js';
 import { ideaHint } from './savoir.js';
 
@@ -113,23 +114,24 @@ function reviewFace(stage, item) {
 
 function reviewCode(stage, item) {
   return stage.ask((done) => {
-    const f = input({ placeholder: 'Les chiffres', inputmode: 'numeric', 'data-autofocus': '' });
+    const parts = codeParts(item);
     const feedback = h('div');
     let locked = false;
     const validate = () => {
       if (locked) return;
       locked = true;
-      const score = digitScore(f.value, item.answer);
+      const values = form.values();
+      const score = codeScore(values, parts);
       btn.remove();
       const ok = score === 1;
       feedback.replaceChildren(
-        h('div', { class: `feedback ${ok ? 'ok' : score >= 0.8 ? 'mid' : 'ko'}` }, h('div', { class: 'fb-title' }, ok ? '✓ Parfait' : `${Math.round(score * 100)} % des chiffres retrouvés`), ok ? h('div', { class: 'fb-answer mono' }, item.answer.replace(/(\d{2})(?=\d)/g, '$1 ')) : digitDiff(item.answer, f.value, { pairs: true })),
+        h('div', { class: `feedback ${ok ? 'ok' : score >= 0.8 ? 'mid' : 'ko'}` }, h('div', { class: 'fb-title' }, ok ? '✓ Parfait' : `${Math.round(score * 100)} % retrouvés`), ok ? codeView(parts) : codeDiff(parts, values)),
         hintBlock(item),
         ok ? gradeButtons((g) => done({ g, typed: true, score })) : h('button', { class: 'btn primary', onclick: () => done({ g: gradeFor(score) === 3 ? 2 : gradeFor(score), typed: true, score }) }, 'Suivant'));
     };
-    onEnter(f, validate);
+    const form = codeFields(parts, validate);
     const btn = h('button', { class: 'btn primary', onclick: validate }, 'Valider');
-    return h('div', { class: 'screen review' }, header(item), h('div', { class: 'prompt' }, item.prompt), h('p', { class: 'muted center' }, `${item.answer.length} chiffres`), f, btn, feedback);
+    return h('div', { class: 'screen review' }, header(item), h('div', { class: 'prompt' }, item.prompt), h('p', { class: 'muted center' }, codeSize(parts)), form.el, btn, feedback);
   });
 }
 
@@ -146,6 +148,9 @@ function listInitials(item) {
   while (n < max && others.some((o) => item.answer.slice(0, n).every((w, i) => initial(w) === initial(o.answer[i] || '')))) n++;
   return item.answer.slice(0, n).map((w) => w[0].toUpperCase());
 }
+
+// Dans ces listes, on peut aussi demander le premier mot entier, contre quelques points.
+const REVEAL_LISTS = ['story', 'sketch', 'weekend'];
 
 function initialsLine({ ordered, cues }, letters) {
   const who = (i) => (cues ? (i ? `celui de «\u00a0${cues[i].l}\u00a0»` : `le mot de «\u00a0${cues[i].l}\u00a0»`)
@@ -164,27 +169,30 @@ function reviewList(stage, item) {
   return stage.ask((done) => {
     const subtitle = jumbled ? `${n} lieux, dans le désordre : va directement à chacun` : ordered ? `${n} éléments, dans l’ordre` : `${n} éléments, dans n’importe quel ordre`;
     const letters = listInitials(item);
-    const wrap = h('div', { class: 'screen review' }, header(item), h('div', { class: 'prompt' }, item.prompt), h('p', { class: 'muted center' }, subtitle), letters.length ? h('p', { class: 'list-cue' }, initialsLine(item.extra, letters)) : '');
+    const wrap = h('div', { class: 'screen review' }, header(item), h('div', { class: 'prompt' }, item.prompt), h('p', { class: 'muted center' }, subtitle), letters.length ? h('p', { class: 'list-cue initials' }, initialsLine(item.extra, letters)) : '');
     const fields = Array.from({ length: n }, (_, i) => input({ placeholder: `${letters[i] || ''}…`, 'aria-label': `Élément ${i + 1}` }));
     const shown = jumbled ? shuffle(fields.map((_, i) => i)) : fields.map((_, i) => i);
     shown.forEach((i, k) => onEnter(fields[i], () => (k + 1 < n ? fields[shown[k + 1]].focus() : fields[i].blur())));
     fields[shown[0]].setAttribute('data-autofocus', '');
     const list = h('div', { class: 'recall-list' }, shown.map((i) => h('label', { class: 'recall-row' }, h('span', { class: 'recall-cue' }, cues ? h('span', null, h('span', { class: 'cue-emoji' }, cues[i].e), ' ', cues[i].l) : `${i + 1}.`), fields[i])));
+    let given = false;
+    const reveal = REVEAL_LISTS.includes(item.src) ? firstWordButton(item.answer[0], n, (w) => { given = true; wrap.querySelector('p.list-cue.initials')?.remove(); fillFirst(fields, w); }) : '';
     const feedback = h('div');
     const btn = h('button', { class: 'btn primary', onclick: () => {
       const answers = fields.map((f) => f.value);
-      const { res, score, places } = listScore(answers, item.answer, ordered, { byPlace: jumbled });
+      const { res, score, places } = listScore(answers, item.answer, ordered, { byPlace: jumbled, hinted: given });
       if (ordered) recordLoci(item.extra.palace, cues, res);
       list.remove();
+      if (reveal) reveal.remove();
       btn.remove();
-      const g = gradeFor(score);
+      const g = Math.min(gradeFor(score), given ? GIVEN_GRADE : 3);
       feedback.replaceChildren(
         h('div', { class: `feedback ${score >= 0.9 ? 'ok' : score >= 0.6 ? 'mid' : 'ko'}` }, h('div', { class: 'fb-title' }, `${Math.round(score * 100)} % retrouvés`)),
         listResultView(item.answer, res, { cues, places }),
         hintBlock(item),
         g === 3 ? gradeButtons((gg) => done({ g: gg, typed: true, score })) : h('button', { class: 'btn primary', onclick: () => done({ g, typed: true, score }) }, 'Suivant'));
     } }, 'Valider');
-    wrap.append(list, btn, feedback);
+    wrap.append(reveal, list, btn, feedback);
     return wrap;
   });
 }

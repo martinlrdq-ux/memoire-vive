@@ -319,6 +319,19 @@ export function retireOneShot() {
   save();
 }
 
+// Une seule fois : avant décembre 2026, « numéro de téléphone » et « plaque » cachaient des chiffres au hasard.
+// On les renomme dans le Coffre, pour ne plus faire passer ces suites pour de vrais numéros.
+export function renameFakeNumbers() {
+  if (S.records.fakeNumbersRenamed) return;
+  S.records.fakeNumbersRenamed = true;
+  for (const i of Object.values(S.items)) {
+    if (i.src !== 'digits' || i.extra?.parts) continue;
+    i.prompt = i.prompt.replace(/^Le numéro de téléphone de (.+)$/, 'Le code de $1 (rangé comme « téléphone »)')
+      .replace(/^Le numéro de plaque de la voiture de (.+)$/, 'Le code de $1 (rangé comme « plaque »)');
+  }
+  save();
+}
+
 // Réparations faites une seule fois (novembre 2026) :
 // - une partie dont un élément a été supprimé du Coffre attendait ce rappel pour toujours ;
 // - un palais rempli depuis « Mes palais » (10 lieux au moins) ne comptait pas tant que le niveau demandait moins.

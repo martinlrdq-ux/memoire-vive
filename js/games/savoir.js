@@ -28,10 +28,10 @@ export function removeTheme(theme) {
   return items.length;
 }
 
-// Une seule fois : les fiches jugées trop évidentes quittent le Coffre, elles n'occupent plus de place dans les révisions.
+// Une fois à chaque nouveau lot retiré : les fiches jugées trop évidentes quittent le Coffre, elles n'occupent plus de place dans les révisions.
 export function retireBasicFacts() {
-  if (S.records.basicFactsRetired) return;
-  S.records.basicFactsRetired = true;
+  if (S.records.basicFactsRetired === RETIRED.size) return;
+  S.records.basicFactsRetired = RETIRED.size;
   cultureItems().filter((i) => RETIRED.has(i.extra?.fid)).forEach((i) => deleteItem(i.id));
   save();
 }

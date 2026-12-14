@@ -3,6 +3,16 @@
 // items : [icône, titre, texte] ; tab et cta : l'onglet à ouvrir et le libellé du bouton (facultatifs).
 export const NEWS = [
   {
+    id: '2026-12-14-credible',
+    title: 'Plus vrai, plus exigeant',
+    items: [
+      ['🧑', 'Des visages qui tiennent debout', 'Peau, cheveux, yeux, âge et prénom vont ensemble, et l’ensemble ressemble aux gens que tu croises en France. Ceux déjà dans ton Coffre gardent leur dessin.'],
+      ['🚗', 'De vrais numéros', 'Code secret te donne des portables en 06 ou 07 et des plaques comme AB-123-CD. À partir de 20 chiffres : deux portables, ou trois plaques.'],
+      ['💡', 'Un coup de pouce : le premier mot', 'Fil rouge et Croquis, sur le moment comme dans le Coffre : un bouton dévoile le premier mot pour faire revenir les autres. Il ne compte pas dans ton score, et la liste revient plus tôt.'],
+      ['🧭', 'Savoir du jour : un cran au-dessus', '87 fiches trop connues s’en vont (Ottawa, Vienne, Clovis, la Loire…) et 68 arrivent : Windhoek, Tbilissi, Brest-Litovsk, Azincourt, la préfecture de la Lozère…'],
+    ],
+  },
+  {
     id: '2026-11-15-visages',
     title: 'Des visages, des messages et des fiches revus',
     items: [

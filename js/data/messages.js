@@ -13,7 +13,7 @@ const TEMPLATES = [
     const job = pick(JOBS)[p.f ? 1 : 0];
     const city = pick(CITIES);
     const years = rint(2, 15);
-    const kid = pick(NAMES_F.concat(NAMES_M));
+    const kid = pick(NAMES_F);
     return {
       context: `${p.first} se présente`,
       text: `Bonjour, enchanté${p.f ? 'e' : ''} ! Je m'appelle ${p.first} ${p.last}. Je suis ${job}, et j'habite à ${city} depuis ${years} ans. Ma fille, ${kid}, est dans la même classe que votre neveu.`,

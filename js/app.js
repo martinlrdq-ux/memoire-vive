@@ -5,7 +5,7 @@ import {
   TECHS, CHAPTERS, MAINTENANCE, DISTRICTS, BADGES, rank, queue, forecast, levelInfo, sessionToday, techniqueOfDay,
   streakCount, jokersLeft, pointsToday, createItem, deleteItem, chapterProgress, techUnlocked, STAR_COLORS, tapStar,
   retention7, retentionByWeek, difficultyInsight, bilanStatus, checkinDue, updateStreak, checkChapter, checkBadges, districtOf, eveningDue,
-  levelRuns, repairLevels, retireOneShot,
+  levelRuns, repairLevels, retireOneShot, renameFakeNumbers,
 } from './core/engine.js';
 import { CATALOG, ANNEXES } from './games/catalog.js';
 import {
@@ -14,6 +14,7 @@ import {
 } from './session.js';
 import { savoirStatus, STATUS_TEXT, themeStats, themeChips, themeOn, removeTheme, cultureItems, retireBasicFacts } from './games/savoir.js';
 import { imagesTag } from './games/images.js';
+import { plateOf } from './data/codes.js';
 import { THEMES, THEME_BY_ID, LISTS } from './data/culture.js';
 import { delayedReady } from './games/bilan.js';
 import { editPalace, fillSize, palaceGuide, storedLists } from './games/palais.js';
@@ -419,6 +420,8 @@ export function openCapture(catId) {
       const items = a.split(/[,;\n]/).map((s) => s.trim()).filter(Boolean);
       if (ok === 'palace') { runPalaceStore({ title: q, items, hint: base.hint, cat: cat.id, talk: cat.id === 'parole' }); return; }
       createItem({ ...base, type: 'list', prompt: q, answer: items, extra: { ...base.extra, ordered: !!cat.ordered } });
+    } else if (plateOf(a)) {
+      createItem({ ...base, type: 'code', prompt: q, answer: plateOf(a), extra: { ...base.extra, parts: [{ kind: 'plaque', v: plateOf(a) }] } });
     } else if (cat.numeric && digitsOf(a).length >= 3 && digitsOf(a).length === a.replace(/[\s.-]/g, '').length) {
       createItem({ ...base, type: 'code', prompt: q, answer: digitsOf(a) });
     } else {
@@ -1132,6 +1135,7 @@ function start() {
   updateStreak();
   repairLevels();
   retireOneShot();
+  renameFakeNumbers();
   retireBasicFacts();
   checkChapter();
   checkBadges();

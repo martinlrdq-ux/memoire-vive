@@ -3,11 +3,13 @@
 // ou de femme (mâchoire, coiffure, lèvres, cils) pour que le prénom aille avec le visage.
 // Version 3 (novembre 2026) : la morphologie change d'un visage à l'autre (forme de tête, yeux,
 // sourcils, nez, bouche, oreilles), plus de coiffures, et beaucoup moins de lunettes.
+// Version 4 (décembre 2026) : même dessin, mais peau, cheveux, yeux et coiffure vont ensemble (`likely`),
+// dans des proportions proches de celles qu'on croise en France. Le prénom se choisit d'après `origin` et `age`.
 import { rng, pick } from './store.js';
 import { faceSVGv1 } from './faces-v1.js';
 import { faceSVGv2 } from './faces-v2.js';
 
-export const FACE_V = 3;
+export const FACE_V = 4;
 
 const SKIN = ['#fbe1cb', '#f4caa6', '#e9b58d', '#d59c70', '#b97d55', '#91603f', '#6b432c'];
 const HAIR = { noirs: '#1e1a19', bruns: '#45291b', châtains: '#7d4d2c', blonds: '#e2bb69', platine: '#f0e2b6', roux: '#c5552b', auburn: '#7e2f1c',
@@ -48,7 +50,44 @@ const SHAPES = {
   cœur: [[28.5, 30, 35, 37, 0.52, 0.58, 0.2, 0.28], [29.5, 31, 36, 38, 0.68, 0.74, 0.32, 0.4]],
 };
 
-export function faceTraits(seed, female) {
+// Ce qui rend un visage vraisemblable, par origine : sa part dans les tirages, ses teintes de peau, ses cheveux, ses yeux.
+const BROWN_EYES = { '#3b2a1f': 3, '#5a3a22': 2 };
+const LOOKS = {
+  europe: { share: 82, skin: ['#fbe1cb', '#f8d6b8', '#f4caa6'], hair: { noirs: 0.8, bruns: 3.5, châtains: 4.5, blonds: 2, roux: 0.5, auburn: 0.6 } },
+  maghreb: { share: 8, skin: ['#f0c29c', '#e9b58d', '#dda77c'], hair: { noirs: 5, bruns: 3 } },
+  afrique: { share: 6, skin: ['#91603f', '#7d5136', '#6b432c'], hair: { noirs: 1 } },
+  asie: { share: 4, skin: ['#f8dcb9', '#f3cfa4'], hair: { noirs: 5, bruns: 1 } },
+};
+const EYES_BY_HAIR = {
+  blonds: { '#4a6fa5': 3, '#6f7f8f': 2, '#5c8a4a': 1.5, '#5a3a22': 1 },
+  roux: { '#5c8a4a': 3, '#4a6fa5': 2, '#5a3a22': 1.5 },
+  châtains: { '#5a3a22': 3, '#5c8a4a': 1.2, '#4a6fa5': 1.2, '#6f7f8f': 0.6 },
+};
+
+function likely(t, r) {
+  const { female, age } = t;
+  const origin = wpick(Object.fromEntries(Object.entries(LOOKS).map(([k, l]) => [k, l.share])), r);
+  const L = LOOKS[origin];
+  const natural = wpick(L.hair, r);
+  const grey = age === 'senior' ? r() < 0.8 : age === 'adulte' && r() < 0.06;
+  const hairName = grey ? (age === 'senior' ? pick(['gris', 'blancs'], r) : 'gris') : natural;
+  const young = age === 'jeune', old = age === 'senior';
+  const style = wpick(origin === 'afrique'
+    ? (female ? { tresses: old ? 0 : 2.5, afro: old ? 0.5 : 1.8, boucles: old ? 0.5 : 1.5, chignon: 1.8, courts: 1.5 }
+      : { rasé: 3, court: 2.5, afro: old ? 0 : 0.8, dégarni: young ? 0 : 1, chauve: young ? 0 : 1.2 })
+    : (female ? { longs: old ? 0.3 : 3, ondulés: old ? 0.8 : 2, carré: 2.5, chignon: 1.3, courts: old ? 3 : 0.8, frange: old ? 0 : 1.3, queue: old ? 0 : 1.6,
+      boucles: origin === 'asie' || old ? 0 : origin === 'maghreb' ? 2 : 0.8 }
+      : { court: 3, raie: old ? 2.5 : 2, brosse: 1.2, bouclés: origin === 'asie' || old ? 0.2 : 1.2, mèche: old ? 0 : 1.2, banane: young ? 0.7 : 0.3, rasé: old ? 0.3 : 0.8,
+        'mi-longs': 0.4, bun: young ? 0.3 : 0, dégarni: young ? 0 : old ? 3 : 1.2, chauve: young ? 0 : 1.5 }), r);
+  return {
+    origin, hairName, hair: HAIR[hairName], style,
+    skin: natural === 'roux' ? L.skin[0] : pick(L.skin, r),
+    iris: wpick((origin === 'europe' && EYES_BY_HAIR[natural]) || BROWN_EYES, r),
+    freckles: origin === 'europe' && r() < (natural === 'roux' ? 0.7 : 0.08),
+  };
+}
+
+export function faceTraits(seed, female, v = FACE_V) {
   const r = rng(seed);
   const age = wpick({ jeune: 4, adulte: 4, senior: 2.5 }, r);
   const hairName = age === 'senior' && r() < 0.65 ? pick(['gris', 'blancs'], r)
@@ -95,6 +134,7 @@ export function faceTraits(seed, female) {
     dimples: r() < 0.18,
     cleft: !female && r() < 0.3,
   };
+  if (v >= 4) Object.assign(t, likely(t, rng(seed ^ 0x5f3a9c1)));
   t.my = CY + t.H * (female ? 0.6 : 0.62);
   t.ny = CY + t.H * 0.33;
   if (t.age === 'senior' && t.glasses && r() < 0.5) t.glasses = 'demi-lune';
@@ -476,7 +516,7 @@ function hat(t) {
 export function faceSVG(seed, female, size = 160, v = FACE_V) {
   if (v < 2) return faceSVGv1(seed, female, size);
   if (v < 3) return faceSVGv2(seed, female, size);
-  const t = faceTraits(seed, female);
+  const t = faceTraits(seed, female, v);
   const svg = [
     `<rect width="120" height="140" rx="18" fill="${t.bg}"/>`,
     hairBack(t), clothes(t), ears(t),

@@ -161,6 +161,8 @@ const STOP = new Set(['le', 'la', 'les', 'l', 'un', 'une', 'des', 'de', 'du', 'd
 
 const core = (s) => norm(s).split(' ').filter((w) => w && !STOP.has(w)).join(' ');
 export const digitsOf = (s) => String(s || '').replace(/\D+/g, '');
+// Ce qui compte dans une réponse : les chiffres seuls, ou lettres et chiffres si l'on attend une plaque.
+export const codeOf = (s, expected) => (/[A-Z]/.test(expected) ? String(s || '').toUpperCase().replace(/[^A-Z0-9]+/g, '') : digitsOf(s));
 
 // Distance d'édition où l'inversion de deux lettres voisines compte pour une seule faute.
 export function lev(a, b) {
@@ -231,7 +233,7 @@ export function matchAnswer(user, expected) {
 
 // Score positionnel pour une suite de chiffres.
 export function digitScore(user, expected) {
-  const u = digitsOf(user), e = digitsOf(expected);
+  const u = codeOf(user, expected), e = codeOf(expected, expected);
   if (!e.length) return 0;
   return digitHits(u, e).filter(Boolean).length / Math.max(u.length, e.length);
 }
@@ -262,7 +264,7 @@ function alignSeq(n, m, same) {
 // faux, même s'ils forment un bout de la suite. Un décalage ne s'accepte que s'il vient de chiffres oubliés ou en trop :
 // on saute exactement cette différence, là où elle rend le plus de chiffres justes.
 export function digitHits(user, expected) {
-  const u = digitsOf(user), e = digitsOf(expected);
+  const u = codeOf(user, expected), e = codeOf(expected, expected);
   const typedShort = u.length <= e.length;
   const a = typedShort ? u : e, b = typedShort ? e : u;
   const gap = b.length - a.length;
@@ -287,7 +289,15 @@ export function digitHits(user, expected) {
 // comptent quand même (res vrai), et un mot retrouvé hors de l'ordre compte pour moitié (res faux, pour que son lieu reste à revoir).
 // places dit pour chaque attendu ce qui s'est passé : ok, shift (décalé), moved (hors de l'ordre) ou miss, avec le mot écrit à la place.
 // byPlace : les lieux sont demandés dans le désordre, il n'y a pas de suite à aligner et seul compte ce qui est écrit en face de chacun.
-export function listScore(answers, expected, ordered, { byPlace = false } = {}) {
+// hinted : le premier mot a été dévoilé en indice. Il compte comme non retrouvé.
+export function listScore(answers, expected, ordered, { byPlace = false, hinted = false } = {}) {
+  if (hinted) {
+    const { res, places = expected.map(() => ({})) } = listScore(answers, expected, ordered, { byPlace });
+    res[0] = false;
+    places[0] = { state: 'given' };
+    const moved = places.filter((p) => p.state === 'moved').length;
+    return { res, places, score: (res.filter(Boolean).length + moved / 2) / expected.length };
+  }
   const res = expected.map(() => false);
   const total = Math.max(1, expected.length);
   if (!ordered) {

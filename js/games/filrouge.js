@@ -3,7 +3,7 @@ import { h, screen, textarea, listScore } from '../core/ui.js';
 import { sample, dayKey, fmtDay } from '../core/store.js';
 import { GAME_WORDS } from '../data/words.js';
 import { levelInfo, startBatch, createItem, recordReview, award } from '../core/engine.js';
-import { intro, recallBreak, recallOrdered, listResultView, gradeFor, resultScreen, checkLive } from './common.js';
+import { intro, recallBreak, recallOrdered, listResultView, gradeFor, resultScreen, GIVEN_GRADE, checkLive } from './common.js';
 
 export async function encodeStory(stage, words) {
   return stage.ask((done) => {
@@ -31,11 +31,12 @@ export async function play(ctx) {
   const words = sample(GAME_WORDS, n);
   const story = await encodeStory(stage, words);
   await recallBreak(ctx, 'Retrouve les objets dans l’ordre, en te racontant ton histoire.');
-  const answers = await recallOrdered(stage, { title: 'Dans l’ordre', subtitle: 'Suis le fil de ton histoire.', n });
-  const { res, score, places } = listScore(answers, words, true);
+  let given = false;
+  const answers = await recallOrdered(stage, { title: 'Dans l’ordre', subtitle: 'Suis le fil de ton histoire.', n, reveal: { word: words[0], onUse: () => { given = true; } } });
+  const { res, score, places } = listScore(answers, words, true, { hinted: given });
   const batch = startBatch('story', n);
   const item = createItem({ type: 'list', src: 'story', prompt: `Fil rouge du ${fmtDay(dayKey(), { day: 'numeric', month: 'long' })}`, answer: words, hint: story, extra: { ordered: true }, batch });
-  const r = recordReview(item, gradeFor(score), { score, ctx: 'i', annex: ctx.annex });
+  const r = recordReview(item, Math.min(gradeFor(score), given ? GIVEN_GRADE : 3), { score, ctx: 'i', annex: ctx.annex });
   await resultScreen(stage, { score, pts: r.pts, body: h('div', null, listResultView(words, res, { places }), h('p', { class: 'muted' }, 'Demain, le Coffre te redemandera cette liste.')) });
   return { score };
 }

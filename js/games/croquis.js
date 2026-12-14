@@ -3,7 +3,7 @@ import { h, listScore } from '../core/ui.js';
 import { sample, dayKey, fmtDay } from '../core/store.js';
 import { GAME_WORDS } from '../data/words.js';
 import { levelInfo, startBatch, createItem, recordReview } from '../core/engine.js';
-import { intro, recallBreak, recallFree, listResultView, gradeFor, resultScreen } from './common.js';
+import { intro, recallBreak, recallFree, listResultView, gradeFor, resultScreen, GIVEN_GRADE } from './common.js';
 
 const SECONDS = 12;
 
@@ -60,11 +60,12 @@ export async function play(ctx) {
   }
   stage.setProgress(null);
   await recallBreak(ctx, 'Retrouve tous les mots que tu as dessinés, dans n’importe quel ordre.');
-  const answers = await recallFree(stage, { title: 'Les mots dessinés', subtitle: 'Revois tes dessins dans ta tête.', n });
-  const { res, score } = listScore(answers, words, false);
+  let given = false;
+  const answers = await recallFree(stage, { title: 'Les mots dessinés', subtitle: 'Revois tes dessins dans ta tête.', n, reveal: { word: words[0], onUse: () => { given = true; } } });
+  const { res, score, places } = listScore(answers, words, false, { hinted: given });
   const batch = startBatch('sketch', n);
   const item = createItem({ type: 'list', src: 'sketch', prompt: `Croquis du ${fmtDay(dayKey(), { day: 'numeric', month: 'long' })}`, answer: words, extra: { ordered: false }, batch });
-  const r = recordReview(item, gradeFor(score), { score, ctx: 'i', annex: ctx.annex });
-  await resultScreen(stage, { score, pts: r.pts, body: listResultView(words, res) });
+  const r = recordReview(item, Math.min(gradeFor(score), given ? GIVEN_GRADE : 3), { score, ctx: 'i', annex: ctx.annex });
+  await resultScreen(stage, { score, pts: r.pts, body: listResultView(words, res, { places }) });
   return { score };
 }

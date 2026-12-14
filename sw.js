@@ -1,5 +1,5 @@
 // Généré par tools/build_sw.py : ne pas modifier à la main.
-const VERSION = '71fc96e882';
+const VERSION = '3638eb3d65';
 const CACHE = `memoire-${VERSION}`;
 const ASSETS = [
   './',
@@ -26,6 +26,7 @@ const ASSETS = [
   'js/core/speech.js',
   'js/core/store.js',
   'js/core/ui.js',
+  'js/data/codes.js',
   'js/data/culture.js',
   'js/data/major.js',
   'js/data/messages.js',
